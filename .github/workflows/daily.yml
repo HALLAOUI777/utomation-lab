@@ -11,5 +11,7 @@ jobs:
         run: |
           TOKEN=$(echo "${{ secrets.TELEGRAM777TOKEN }}" | tr -d '[:space:]')
           CHAT=$(echo "${{ secrets.TELEGRAM_CHAT_ID777 }}" | tr -d '[:space:]')
-          echo "طول التوكن: ${#TOKEN}"
-          curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=مرحبا هشام، رسالة من السحابة ☁️"
+          code=$(curl -s -o /tmp/resp.json -w "%{http_code}" -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=مرحبا هشام، رسالة من السحابة ☁️")
+          echo "HTTP=${code} TOKEN_LEN=${#TOKEN} CHAT=${CHAT}"
+          cat /tmp/resp.json
+          if [ "$code" != "200" ]; then echo "::error::HTTP=${code} TOKEN_LEN=${#TOKEN} $(head -c 120 /tmp/resp.json)"; exit 1; fi
