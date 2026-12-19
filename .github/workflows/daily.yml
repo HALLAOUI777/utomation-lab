@@ -9,4 +9,7 @@ jobs:
     steps:
       - name: send
         run: |
-          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM777TOKEN }}/sendMessage" --data-urlencode chat_id="${{ secrets.TELEGRAM_CHAT_ID777 }}" --data-urlencode text="مرحبا هشام، رسالة من السحابة ☁️"
+          TOKEN=$(echo "${{ secrets.TELEGRAM777TOKEN }}" | tr -d '[:space:]')
+          CHAT=$(echo "${{ secrets.TELEGRAM_CHAT_ID777 }}" | tr -d '[:space:]')
+          echo "طول التوكن: ${#TOKEN}"
+          curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=مرحبا هشام، رسالة من السحابة ☁️"
