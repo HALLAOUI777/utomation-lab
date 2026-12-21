@@ -514,5 +514,52 @@ if(!SEEN)askName();
 render();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+
+<style>
+#instbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--g);color:#fff;border-radius:16px;padding:12px 14px 12px 36px;display:none;align-items:center;gap:11px;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:9999}
+#instbar.show{display:flex}
+#instbar .ic{width:42px;height:42px;border-radius:11px;flex:0 0 auto;background:#fff url(icon-192.png) center/cover no-repeat}
+#instbar .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.45;opacity:.95}
+#instbar .tx b{display:block;font-size:14.5px;margin-bottom:1px;opacity:1}
+#instbar .go{flex:0 0 auto;border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;background:var(--gold);color:#1b2b26;font-family:inherit}
+#instbar .x{position:absolute;top:5px;left:9px;background:transparent;border:0;color:rgba(255,255,255,.75);font-size:13px;line-height:1;padding:4px}
+</style>
+<div id="instbar" role="dialog" aria-label="تثبيت التطبيق">
+  <div class="ic"></div>
+  <div class="tx"><b>ثبّت التطبيق</b><span>يخدم بلا أنترنيت</span></div>
+  <button class="go" id="instgo">ثبّت</button>
+  <button class="x" id="instx" aria-label="سد">&#10005;</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('instbar');
+  if(!bar)return;
+  var go=document.getElementById('instgo'),xx=document.getElementById('instx'),deferred=null;
+  function hide(){bar.classList.remove('show')}
+  function off(){try{localStorage.setItem('dh_inst_off','1')}catch(e){}}
+  var installed=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  try{if(localStorage.getItem('dh_inst_off')==='1')installed=true}catch(e){}
+  if(installed)return;
+  xx.addEventListener('click',function(){hide();off()});
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    setTimeout(function(){if(deferred)bar.classList.add('show')},2000);
+  });
+  go.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){hide();off()}deferred=null});
+  });
+  window.addEventListener('appinstalled',function(){hide();off()});
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+  if(ios&&!window.navigator.standalone){
+    go.textContent='كيفاش';
+    setTimeout(function(){bar.classList.add('show')},2000);
+    go.addEventListener('click',function(){
+      alert('فـSafari: ضغط على زر المشاركة (المربع مع السهم) ← «إضافة إلى الشاشة الرئيسية».');
+    });
+  }
+})();
+</script>
 </body>
 </html>
