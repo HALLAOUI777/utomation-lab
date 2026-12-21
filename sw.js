@@ -1,13 +1,13 @@
 /* Driving hallaoui — offline shell */
-const V = 'dh-v11-1';
+const V = 'dh-v12-flat';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './icons/icon-180.png', './icons/icon-192.png',
-  './icons/icon-512.png', './icons/icon-maskable-512.png'
+  './icon-180.png', './icon-192.png',
+  './icon-512.png', './icon-maskable-512.png'
 ];
 const PHOTOS = ['acc','cross','docs','driver','fog','gap','highway','inter','night',
   'overtake','police','road','round','school','sign','skid','speed','truck']
-  .map(k => './photos/' + k + '.jpg');
+  .map(k => './' + k + '.jpg');
 
 self.addEventListener('install', e => {
   e.waitUntil(
