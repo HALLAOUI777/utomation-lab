@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Driving hallaoui</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#0d5240;--g2:#0a3f32;--cream:#f6f1e7;--bg:#fdfbf5;--card:#fff;--gold:#c8962b;--gl:#f3e6c0;--red:#c0392b;--ok:#1f8a54;--tx:#1b2b26;--mut:#6b7a74;--ln:#e3ddcf;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#17201d;--bg:#111816;--card:#1c2723;--tx:#eef2ef;--mut:#9fb0a9;--ln:#2b3a35;--gl:#3a3320}}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;max-width:520px;margin:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#app{padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+.hero{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#f0b45a 0%,#e58b4a 30%,#6b6a8a 55%,#3d5b4a 75%,#2e4a3a 100%);position:relative}
+.hero .sun{height:130px;position:relative}
+.hero .sun:after{content:"";position:absolute;inset:auto 0 0 0;height:50px;background:linear-gradient(#555,#333);clip-path:polygon(0 100%,38% 0,62% 0,100% 100%)}
+.hero .tx{background:var(--g);color:#fff;text-align:center;padding:16px 12px;border-radius:30px 30px 0 0;margin-top:-12px;position:relative}
+.hero small{opacity:.8;display:block}.hero h2{font-size:21px;margin:4px 0}
+.dark{background:var(--g);color:#fff;border-radius:20px;padding:22px 18px;text-align:center;margin-top:14px}
+.ring{width:130px;height:130px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.2) 0)}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:30px;font-weight:800}
+.dark h3{font-size:22px;margin:4px 0}.dark p{opacity:.9;font-size:14px;margin:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;font-weight:700;font-size:16px}
+.btn.w{background:#fff;color:var(--g);margin-top:14px}.btn.p{background:var(--g);color:#fff}
+.btn.r{background:var(--red);color:#fff}.btn.o{border:1.5px solid var(--g);color:var(--g)}.btn:disabled{opacity:.45}
+h1.t{font-size:22px;color:var(--g);margin:6px 2px 4px}
+@media (prefers-color-scheme:dark){h1.t{color:#7fd1b0}}
+.sub{color:var(--mut);font-size:14px;margin:0 2px 12px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.cat{display:block;width:100%;text-align:right}
+.cat .row{display:flex;align-items:center;gap:10px}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.cat b{flex:1;font-size:16px}.pct{font-weight:800}
+.bar{height:8px;border-radius:6px;background:var(--ln);margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.tag{display:inline-block;font-size:12px;padding:3px 12px;border-radius:12px;background:var(--gl);color:#8a6410}
+.tag.s{background:#d7efe3;color:var(--ok)}.tag.n{background:var(--ln);color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px;color:var(--mut)}.stats b{display:block;color:var(--tx);font-size:18px}
+.qimg{height:190px;border-radius:16px;margin-bottom:12px;display:grid;place-items:center;font-size:84px;background:linear-gradient(#9fd0f0 0,#cfe6f5 45%,#9a8c70 45%,#6a6a6a 46%);position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.pill{background:var(--g);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
+.q{font-size:18px;font-weight:700;color:var(--g);line-height:1.6;margin:8px 0 12px}
+@media (prefers-color-scheme:dark){.q{color:#7fd1b0}}
+.audio{display:flex;align-items:center;gap:10px;background:var(--gl);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600}
+.play{width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
+.audio .ln{flex:1;height:4px;background:rgba(0,0,0,.15);border-radius:3px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--card);border:1.5px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:9px;font-size:16px}
+.opt .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font-size:14px;flex:none}
+.opt.sel{background:#e1f2e8;border-color:var(--ok)}.opt.sel .n{background:var(--g);color:#fff;border-color:var(--g)}
+.opt.ok{background:#e1f2e8;border:2px solid var(--ok)}.opt.ok .n{background:var(--g);color:#fff;border-color:var(--g)}
+.opt.bad{background:#fbe4e1;border:2px solid var(--red)}.opt.bad .n{background:var(--red);color:#fff;border-color:var(--red)}
+.opt:disabled{opacity:1}
+.badge{display:inline-block;padding:6px 14px;border-radius:16px;font-weight:700;font-size:14px;margin:4px 0 10px}
+.badge.ok{background:#d7efe3;color:var(--ok)}.badge.bad{background:#fbe4e1;color:var(--red)}
+.ex h4{color:var(--g);margin-bottom:6px}.ex.gold h4{color:var(--gold)}.ex.red h4{color:var(--red)}.ex p{font-size:15px;line-height:1.8}
+.nav2{display:flex;gap:10px;margin-top:8px}.nav2 .btn{padding:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.sg svg{width:80px;height:80px;margin-bottom:6px}
+.qimg svg{width:170px;height:170px}.sg.on{outline:2px solid var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{flex:none;padding:7px 14px;border-radius:16px;background:var(--card);border:1px solid var(--ln);font-size:14px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 10px;border-radius:16px;color:var(--mut)}.tab span{font-size:22px}
+.tabs{background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom,0px)}@media (max-width:370px){.tab{min-width:50px;padding:6px 5px}.tab span{font-size:19px}.tab i{font-size:11px}.q{font-size:16px}h1.t{font-size:19px}.qimg{height:150px}.qimg svg{width:130px;height:130px}.sg svg{width:62px;height:62px}.sg{font-size:12px}.opt{font-size:15px;padding:11px}#app{padding:10px 10px calc(96px + env(safe-area-inset-bottom,0px))}}@media (max-height:700px){.qimg{height:130px}.qimg svg{width:110px;height:110px}.dark{padding:14px}.ring{width:100px;height:100px}.ring div{width:80px;height:80px;font-size:24px}}.tab{color:#3d4d47;min-width:62px;background:transparent}.tab i{font-style:normal;font-size:12px;font-weight:700}.tab.on{background:#0d5240;color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs{background:#1c2723}:root:not([data-theme="light"]) .tab{color:#c5d2cc}:root:not([data-theme="light"]) .tab.on{color:#fff}}
+.res{text-align:center}.res .big{font-size:56px;font-weight:800;color:var(--g)}
+.rv{border-inline-start:4px solid var(--red)}
+.lang{display:flex;justify-content:flex-start;margin-bottom:10px}.lang span{background:var(--g);color:#fff;font-size:11px;padding:3px 10px;border-radius:10px}
+
+.brand{display:flex;justify-content:center;margin:2px 0 12px}
+.brand b{font-size:20px;font-weight:700;letter-spacing:.2px;color:var(--mut)}
+.nmo{position:fixed;inset:0;background:rgba(10,25,20,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.nmc{background:var(--card);border-radius:20px;padding:20px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.nmc h3{font-size:20px;color:var(--g);margin:6px 0}
+.nmc p{font-size:14px;color:var(--mut);margin-bottom:12px;line-height:1.6}
+.nmc input{width:100%;padding:13px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;text-align:center;margin-bottom:6px}
+.nmc input:focus{outline:2px solid var(--g)}
+.nmc .btn{margin-top:8px}
+.nmi{font-size:34px;line-height:1}
+
+.qimg.sn{padding:0;background:#eef3f0;font-size:0;overflow:hidden}
+.qimg.sn svg{width:100%;height:100%;display:block}
+.play.st{background:var(--mut);font-size:15px}
+.play.st:active{background:var(--red)}
+
+.qimg.sn.ph{position:relative;padding:0}
+.qimg.sn.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cr{position:absolute;bottom:5px;inset-inline-start:6px;font-size:9px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+
+.chip.go{position:relative;overflow:hidden;font-weight:700;color:#22344a;border:1px solid #d3dae1;background:linear-gradient(135deg,#fbfcfd 0%,#e9eef3 42%,#ffffff 55%,#e3e9ef 100%);box-shadow:0 1px 2px rgba(0,0,0,.07),inset 0 1px 0 #fff}
+.chip.go:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:38%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));transform:skewX(-18deg);animation:sheen 3.4s ease-in-out infinite}
+.chip.go:active{background:linear-gradient(135deg,#e6ebf0,#f7f9fb)}
+@keyframes sheen{0%{left:-70%}50%{left:130%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.chip.go:after{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.go{color:#e9eef2;border-color:#4a5a55;background:linear-gradient(135deg,#2b3a35 0%,#3c4d47 42%,#4a5c56 55%,#31403b 100%);box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+:root:not([data-theme="light"]) .chip.go:after{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0))}}
+
+.chips.wrap{flex-wrap:wrap;overflow:visible;row-gap:8px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d5240">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="السياقة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}*{-webkit-tap-highlight-color:transparent}button,.tab,.opt,.chip,.sg,a{touch-action:manipulation}</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<script>
+function inCat(x,c){return c=="hot"?!!x.h:x.c==c}
+var CATS={hot:["الأسئلة الأكثر توقعًا في الامتحان","🔥"],rules:["قواعد السير","📖"],signs:["التشوير","⚠️"],vehicle:["المركبة","🚗"],driver:["السائق وسلامة الطريق","🧑‍✈️"],law:["القانون والمخالفات","⚖️"]};
+var Q=[
+{c:"signs",h:1,q:"اللوحات ذات الشكل المثلث تستعمل لـ:",o:["التنبيه على وجود خطر","إعطاء أمر بالمنع","الإرشاد إلى الاتجاه"],a:0,e:"اللوحات المثلثة هي لوحات الخطر، وتنذر مستعملي الطريق بوجود خطر وتشير إلى طبيعته.",r:"مثلث = خطر · دائرة = تعليمات · مربع = إعلام · مستطيل = إرشاد."},
+{c:"signs",h:1,q:"اللوحات الدائرية تعطي:",o:["تعليمات على شكل أمر (منع أو إلزام)","معلومات عن الخدمات","اتجاه المدن"],a:0,e:"اللوحات الدائرية تعطي تعليمات على شكل أمر، كالمنع والإلزام وتحديد السرعة.",r:"الدائرة الحمراء منع، والدائرة الزرقاء إلزام.",m:"الخلط بين لوحات المنع ولوحات الإعلام."},
+{c:"signs",h:1,q:"اللوحات المربعة (مثل ممر الراجلين ومحطة سيارة الأجرة) هي لوحات:",o:["إعلام","منع","خطر"],a:0,e:"اللوحات المربعة تعطي إرشادات وتمنح معلومات عن سياقة المركبات أو عن التهيئة الموضوعة.",r:"مربع = إعلام."},
+{c:"signs",h:1,q:"اللوحات المستطيلة تستعمل عادة لـ:",o:["الإرشاد وتحديد الاتجاه أو التموقع","التنبيه على الخطر","منع الوقوف"],a:0,e:"اللوحات المستطيلة تقوم بالإرشاد وتحديد الاتجاه أو التموقع (أسماء المدن والمسافات).",r:"مستطيل = إرشاد واتجاه."},
+{c:"signs",h:1,q:"توضع علامات الخطر مسبقًا على بعد:",o:["50 m داخل المدن و150 m خارجها","150 m داخل المدن و50 خارجها","10 m فقط"],a:0,e:"توضع علامات الخطر بتشوير متقدم على بعد 50 m داخل المدن و150 m خارج المدن.",r:"50 م داخل المدينة · 150 م خارجها."},
+{c:"signs",h:1,q:"تطبق مقتضيات لوحات المنع والإلزام ابتداء من مكان نصبها إلى غاية:",o:["لوحة تلغيها أو التقاطع المقبل","نهاية اليوم"],a:0,e:"الإشارات الطرقية تطبق من مكان وضعها إلى حيث يوضع تشوير يلغيها، وإلا إلى غاية التقاطع المقبل.",r:"انتبه لعلامات نهاية المنع."},
+{c:"signs",h:1,q:"على مستعمل الطريق احترام:",o:["التشوير وتوجيهات الأعوان المؤهلين قانونًا معًا","التشوير فقط","توجيهات الأعوان فقط"],a:0,e:"يجب في جميع الظروف احترام التوجيهات الناتجة عن التشوير وكذا توجيهات الأعوان المؤهلين.",r:"الإشارة وتوجيه الشرطي كلاهما ملزم."},
+{c:"signs",q:"تصنف لوحات التشوير الطرقي في المغرب إلى أربع فئات هي:",o:["لوحات الخطر، التقاطع والأسبقية، التعليمات، الإرشادات","لوحات الخطر والمنع فقط","لوحات الاتجاه فقط"],a:0,e:"القرار 2805.14 يصنفها: الخطر، تقاطع الطرق والأسبقية، التعليمات، الإرشادات.",r:"تعلم الفئات الأربع."},
+{c:"signs",q:"اللويحات المثبتة تحت اللوحة الرئيسية تفيد في:",o:["توضيح أو تتميم المعلومة الرئيسية","تغيير معنى اللوحة كليًا"],a:0,e:"اللويحات تعطي توضيحات أو معلومات إضافية وتثبت تحت اللوحة التي ترتبط بها.",r:"اقرأ اللويحة مع اللوحة."},
+{c:"signs",h:1,q:"الخط المتقطع على الطريق يسمح بـ:",o:["تجاوزه عند التأكد من سلامة الظروف","عدم تجاوزه أبدًا"],a:0,e:"الخط المتقطع يمكن تجاوزه عند الضرورة وتوفر شروط الأمان، بعكس الخط المتصل.",r:"متصل = ممنوع · متقطع = ممكن بحذر."},
+{c:"signs",h:1,q:"الضوء الأصفر الوامض في تقاطع يعني:",o:["الحذر وإعطاء الأسبقية حسب القواعد","التوقف الإجباري"],a:0,e:"الأصفر الوامض تنبيه إلى الحذر مع احترام قواعد الأسبقية الأخرى.",r:"ضوء وامض = حذر."},
+{c:"signs",q:"عندما يرفع شرطي المرور ذراعه عموديًا فهذا يعني:",o:["التوقف لجميع المركبات","استمر في السير"],a:0,e:"إشارة اليد المرفوعة تأمر بالتوقف، ويجب الامتثال لتوجيهات الأعوان.",r:"احترم الأعوان قبل الإشارات."},
+{c:"signs",q:"العلامة الزرقاء المستديرة تدل على:",o:["إلزام","منع","خطر"],a:0,e:"الدائرة الزرقاء علامة إلزام، والدائرة الحمراء منع.",r:"أزرق = إلزام · أحمر = منع."},
+{c:"rules",h:1,q:"السرعة القصوى المسموح بها داخل التجمعات العمرانية (المدن):",o:["40 km/h","60 km/h","80 km/h"],a:1,e:"تحدد السرعة داخل المدن في 60 km/h ما لم تفرض علامة سرعة أقل.",r:"المدينة 60 · خارج المدينة 100 · الطريق السيار 120."},
+{c:"rules",h:1,q:"السرعة القصوى خارج التجمعات العمرانية (الطرق الوطنية) هي:",o:["100 km/h","120 km/h","80 km/h"],a:0,e:"السرعة القصوى خارج المدن 100 km/h ما لم تحددها علامة بغير ذلك.",r:"المدينة 60 · خارج المدينة 100 · الطريق السيار 120.",m:"الخلط بين حد الطريق الوطنية وحد الطريق السيار."},
+{c:"rules",h:1,q:"السرعة القصوى على الطريق السيار هي:",o:["100 km/h","120 km/h","140 km/h"],a:1,e:"الحد الأقصى على الطريق السيار 120 km/h ما لم تشر العلامات إلى أقل.",r:"لا تتجاوز 120 km/h ولو كان الطريق فارغًا."},
+{c:"rules",h:1,q:"في مناطق سكنية معلن عنها بتشوير خاص، السرعة القصوى هي:",o:["30 km/h","50 km/h","60 km/h"],a:0,e:"المناطق السكنية المعلن عنها بتشوير خاص تحدد فيها السرعة في 30 km/h.",r:"انتبه للوحة منطقة 30 ولوحة نهايتها."},
+{c:"rules",h:1,q:"عند تقاطع بدون علامات أو إشارات، الأسبقية تكون:",o:["للقادم من اليمين","للقادم من اليسار","للأسرع"],a:0,e:"في غياب أي تشوير تكون الأسبقية للمركبة القادمة من اليمين.",r:"أسبقية اليمين هي القاعدة العامة.",m:"الاعتقاد أن الأسبقية لمن وصل أولًا أو للأسرع."},
+{c:"rules",h:1,q:"عند علامة «قف» يجب:",o:["التوقف التام ولو كان الطريق فارغًا","تخفيض السرعة فقط إن وجدت مركبات"],a:0,e:"التوقف عند علامة قف إجباري وكلي عند خط التوقف مهما كانت حالة الطريق.",r:"قف = توقف كامل ثم تأكد ثم انطلق.",m:"الاكتفاء بتخفيض السرعة (التوقف الناقص)."},
+{c:"law",h:1,q:"عدم احترام الوقوف المفروض بعلامة «قف» أو بالضوء الأحمر يعاقب بغرامة من 700 إلى 1400 درهم مع خصم:",o:["نقطتين","4 نقط","6 نقط"],a:1,e:"هي مخالفة من الدرجة الأولى تستوجب غرامة 700 إلى 1400 درهم وخصم 4 نقط.",r:"الأحمر وقف = 4 نقط."},
+{c:"law",h:1,q:"السير في اتجاه ممنوع أو التجاوز المعيب يؤدي إلى خصم:",o:["نقطة واحدة","4 نقط","10 نقط"],a:1,e:"كلتاهما من مخالفات الدرجة الأولى التي تخصم 4 نقط من الرصيد.",r:"اتجاه ممنوع = 4 نقط."},
+{c:"law",h:1,q:"عدم استعمال حزام السلامة يؤدي إلى خصم:",o:["نقطة واحدة","3 نقط","لا نقط"],a:0,e:"عدم احترام إجبارية حزام السلامة مخالفة من الدرجة الأولى تخصم نقطة واحدة.",r:"الحزام إلزامي في المقاعد الأمامية والخلفية."},
+{c:"law",h:1,q:"استعمال الهاتف ممسوكًا باليد أثناء السياقة يخصم:",o:["نقطة واحدة","4 نقط","لا يخصم شيئًا"],a:0,e:"استعمال الهاتف باليد أو أي جهاز يقوم بوظائفه مخالفة تخصم نقطة واحدة.",r:"أوقف المركبة في مكان آمن قبل الاتصال.",m:"الظن أنها مجرد تنبيه دون عقوبة."},
+{c:"law",h:1,q:"إركاب طفل يقل سنه عن عشر سنوات في المقعد الأمامي:",o:["مسموح بحزام","ممنوع"],a:1,e:"يمنع إركاب طفل دون عشر سنوات في المقاعد الأمامية، وتخصم نقطة واحدة.",r:"الأطفال دون 10 سنوات في الخلف."},
+{c:"law",h:1,q:"تجاوز السرعة المسموح بها بأكثر من 20 وأقل من 30 km/h يخصم:",o:["نقطتين","4 نقط","6 نقط"],a:0,e:"تجاوز بين 20 و30 km/h يخصم نقطتين، وبين 30 و50 يخصم 4 نقط.",r:"20–30: نقطتان · 30–50: 4 نقط · 50 فأكثر: 6 نقط."},
+{c:"law",h:1,q:"تجاوز السرعة المسموح بها بـ 50 km/h أو أكثر يعاقب بخصم:",o:["4 نقط","6 نقط مع توقيف الرخصة"],a:1,e:"يخصم 6 نقط مع توقيف الرخصة من شهر إلى 3 أشهر وغرامة 4000 إلى 8000 درهم.",r:"50 فأكثر: 6 نقط وتوقيف الرخصة."},
+{c:"law",h:1,q:"الرصيد الأولي للنقط في رخصة السياقة بالنقط هو:",o:["20 نقطة","30 نقطة","40 نقطة"],a:1,e:"تمنح رخصة السياقة برصيد أولي من 30 نقطة يخصم منها عند كل مخالفة.",r:"كل مخالفة تخصم نقطًا من رصيدك."},
+{c:"law",h:1,q:"الحد الأقصى المسموح به للكحول في الدم عند السياقة هو:",o:["0.8 غ/ل","0.2 غ/ل","لا حد"],a:1,e:"يمنع السياقة بتركيز كحول يبلغ 0.20 غرام في الليتر من الدم أو أكثر.",r:"لا تجمع بين الكحول والسياقة نهائيًا.",m:"الظن أن الكمية القليلة غير ممنوعة."},
+{c:"law",h:1,q:"الوثائق الواجب حملها عند السياقة:",o:["الرخصة فقط","الرخصة والبطاقة الرمادية وشهادة التأمين"],a:1,e:"يجب أن تحمل رخصة السياقة والبطاقة الرمادية وشهادة التأمين وما يثبت الفحص التقني.",r:"تفقد وثائقك قبل الانطلاق."},
+{c:"law",h:1,q:"عدم الخضوع للمراقبة التقنية الدورية يؤدي إلى:",o:["لا شيء","غرامة وخصم نقط"],a:1,e:"عدم الخضوع للمراقبة التقنية مخالفة من الدرجة الأولى تخصم 3 نقط.",r:"احترم مواعيد الفحص التقني."},
+{c:"law",h:1,q:"عدم وضع خوذة معتمدة أثناء سياقة دراجة نارية يخصم:",o:["نقطتين","لا شيء"],a:0,e:"سياقة الدراجة النارية دون خوذة معتمدة مخالفة تخصم نقطتين.",r:"الخوذة إلزامية للسائق والراكب."},
+{c:"rules",h:1,q:"قطع الخط المتصل بالمركبة:",o:["مسموح عند التجاوز","ممنوع"],a:1,e:"الخط المتصل لا يجوز تجاوزه أو قطعه، وقطعه مخالفة من الدرجة الأولى.",r:"الخط المتصل = ممنوع التجاوز.",m:"قطعه للتجاوز السريع."},
+{c:"rules",h:1,q:"التجاوز ممنوع في:",o:["المنعرجات وقمم المنحدرات","الطرق المستقيمة الواضحة"],a:0,e:"يمنع التجاوز حيث تكون الرؤية غير كافية كالمنعرجات وقمم المنحدرات وقرب الممرات.",r:"لا تتجاوز إن لم تر الطريق أمامك بوضوح."},
+{c:"rules",h:1,q:"التوقف على بعد أقل من 10 m من تقاطع الطرق:",o:["مسموح","مخالفة وتوقف خطير"],a:1,e:"التوقف على بعد أقل من 10 m من تقاطع طرق يعتبر توقفًا خطيرًا.",r:"ابتعد عن التقاطع 10 m على الأقل."},
+{c:"rules",h:1,q:"عند اقتراب قطار من تقاطع طريق مع سكة حديدية:",o:["أسرع للعبور","أتوقف ولا أعبر"],a:1,e:"يمنع الدلوف إلى السكة إن كان هناك قطار ظاهر أو معلن عنه، ويجب مغادرة السكة فورًا عند اقترابه.",r:"لا تتوقف أبدًا فوق السكة."},
+{c:"rules",h:1,q:"الأسبقية عند ممر الراجلين المشار إليه:",o:["للراجل","للمركبة"],a:0,e:"يجب إعطاء الأسبقية للراجلين الذين يعبرون على الممر المخصص لهم.",r:"خفض السرعة قرب ممرات الراجلين."},
+{c:"rules",h:1,q:"عند اقتراب مركبة إسعاف أو إطفاء أو شرطة بإشارة الاستعجال:",o:["أواصل سيري","أفسح لها الطريق"],a:1,e:"يجب إفساح الطريق لمركبات الاستعجال بالانحياز إلى اليمين والتوقف عند الحاجة.",r:"الإسعاف له الأسبقية."},
+{c:"driver",h:1,q:"المسافة الآمنة بين مركبتين تقدر بـ:",o:["ثانية واحدة","ثانيتين على الأقل"],a:1,e:"قاعدة الثانيتين تمنحك وقتًا كافيًا لرد الفعل والتوقف، وتزيد عند البلل أو السرعة.",r:"زد المسافة في المطر والضباب."},
+{c:"driver",h:1,q:"عند التوقف الاضطراري بسبب عطل يجب:",o:["ترك المركبة دون إشارة","وضع مثلث التشوير الخطر وتشغيل الأضواء الخطر"],a:1,e:"يجب إبعاد المركبة إن أمكن، وتشغيل أضواء الخطر ووضع مثلث التشوير على مسافة كافية خلفها.",r:"اجعل مركبتك مرئية قبل أي شيء."},
+{c:"driver",h:1,q:"رقم الاستعجال للشرطة في المغرب:",o:["15","19","177"],a:1,e:"رقم الشرطة 19، والدرك الملكي 177، والوقاية المدنية 15.",r:"الشرطة 19 · الدرك 177 · الوقاية المدنية 15."},
+{c:"driver",h:1,q:"في حال وقوع حادثة تسببت فيها أو شاهدتها يجب:",o:["الفرار من المكان","التوقف وإغاثة المصابين وإبلاغ السلطات"],a:1,e:"الفرار بعد حادثة جريمة، ويجب التوقف وتقديم المساعدة وإشعار الجهات المختصة.",r:"أمّن المكان، اتصل بالنجدة، لا تحرك مصابًا بإصابة خطيرة."},
+{c:"driver",h:1,q:"قبل تغيير الاتجاه أو الانعطاف يجب:",o:["الانعطاف ثم الإشارة","الإشارة بالمؤشر مسبقًا"],a:1,e:"يجب إعلام باقي السائقين بنيتك قبل الانعطاف بوقت كاف باستعمال مؤشر الاتجاه.",r:"إشارة ثم نظر في المرآة ثم مناورة."},
+{c:"rules",h:1,q:"دخول الطريق السيار أو الخروج منه من مكان غير مخصص لذلك:",o:["مسموح","ممنوع"],a:1,e:"الدخول والخروج يتمان فقط من المداخل والمخارج المخصصة، والوقوف للركوب أو النزول ممنوع.",r:"الطريق السيار ممنوع على الراجلين والدواب."},
+{c:"signs",h:1,q:"علامة دائرة حمراء بخط أفقي أبيض في الوسط تعني:",o:["ممنوع الدخول","قف"],a:0,e:"هذه علامة ممنوع الدخول من هذا الاتجاه.",r:"ابحث عن طريق بديل."},
+{c:"signs",h:1,q:"علامة مثلث أحمر برجل راجل داخله تحذّر من:",o:["ممر للراجلين","منطقة مدرسة فقط"],a:0,e:"تنبه إلى وجود ممر للراجلين أو احتمال عبورهم.",r:"خفض السرعة وكن مستعدًا للتوقف."},
+{c:"signs",h:1,q:"دائرة حمراء بسيارتين متجاورتين إحداهما حمراء تعني:",o:["ممنوع التجاوز","مسموح بالتجاوز"],a:0,e:"هي علامة منع التجاوز للمركبات ذات المحرك.",r:"احترم المنع إلى حين علامة النهاية."},
+{c:"signs",h:1,q:"دائرة حمراء وبداخلها حرف P مشطوب بخط أحمر (أو X) تعني:",o:["ممنوع الوقوف","مسموح الوقوف"],a:0,e:"علامة منع الوقوف والتوقف حسب النوع، واحترامها إلزامي.",r:"ميّز بين منع الوقوف ومنع التوقف."},
+{c:"signs",h:1,q:"علامة مثلث أحمر بسهمين متعاكسين تحذّر من:",o:["سير في الاتجاهين","طريق ذو اتجاه واحد"],a:0,e:"تحذر من أن الطريق القادم يسير فيه المرور في الاتجاهين.",r:"التزم يمينك بحذر."},
+{c:"vehicle",h:1,q:"عمق نقوش الإطار المطاطي إذا انخفض عن الحد المسموح:",o:["لا يؤثر","مخالفة وخطر على التماسك"],a:1,e:"الإطار المتآكل يضعف التماسك ويطيل مسافة التوقف خاصة على البلل.",r:"افحص الإطارات بانتظام."},
+{c:"driver",h:1,q:"على الطريق المبلل تكون مسافة التوقف:",o:["أطول","أقصر","لا تتغير"],a:0,e:"البلل يقلل التماسك فتزيد مسافة الفرملة بشكل ملحوظ.",r:"خفض السرعة وزد المسافة."},
+{c:"law",h:1,q:"السن الأدنى للحصول على رخصة السياقة صنف (ب):",o:["16 سنة","18 سنة","21 سنة"],a:1,e:"يشترط بلوغ 18 سنة للحصول على رخصة صنف (ب) لسياقة السيارات.",r:"صنف ب = 18 سنة."},
+{c:"rules",q:"عند الدوران يجب على السائق:",o:["الإشارة عند الخروج","التوقف داخله"],a:0,e:"أشر بمؤشر الاتجاه قبل الخروج وأعط الأسبقية لمن بداخل الدوار.",r:"ادخل ببطء وأشر عند المخرج."},
+{c:"rules",q:"يجوز استعمال المنبه الصوتي داخل المدن:",o:["دائمًا","فقط للتحذير من خطر"],a:1,e:"استعمال المنبه داخل التجمعات العمرانية مقيد بحالات الخطر.",r:"لا تستعمل المنبه للإزعاج."},
+{c:"rules",q:"أضواء المرور البعيدة يجب خفضها عند:",o:["مقابلة مركبة قادمة","السير وحدك دائمًا"],a:0,e:"خفض الأضواء يمنع إبهار السائق المقابل ويحمي الجميع.",r:"خفضها عند المقابلة أو اللحاق."},
+{c:"rules",q:"عند الدخول إلى طريق رئيسي من طريق فرعي مع علامة «قف» يجب:",o:["التوقف ثم إعطاء الأسبقية","الاستمرار بسرعة منخفضة"],a:0,e:"يجب التوقف التام ثم التأكد من خلو الطريق وإعطاء الأسبقية.",r:"الطريق الرئيسي له الأسبقية."},
+{c:"rules",q:"يجوز التجاوز من اليمين عندما:",o:["تكون المركبة الأمامية على وشك الانعطاف يسارًا","دائمًا"],a:0,e:"استثناء: عندما تشير المركبة الأمامية إلى انعطافها يسارًا فيمكن تجاوزها من اليمين بحذر.",r:"القاعدة: التجاوز من اليسار."},
+{c:"rules",q:"عند الوصول إلى مدرسة تسير بجانبها يجب:",o:["الإسراع","تخفيض السرعة واليقظة"],a:1,e:"الأطفال غير متوقعين، لذا اخفض السرعة وانتبه لعبورهم.",r:"المدارس = بطء وحذر."},
+{c:"vehicle",q:"تشغيل أضواء الضباب الأمامية يكون:",o:["دائمًا","فقط عند الضباب أو الرؤية الضعيفة"],a:1,e:"تستعمل أضواء الضباب عند الضباب وانخفاض الرؤية فقط حتى لا تبهر الآخرين.",r:"أطفئها عند تحسن الرؤية."},
+{c:"vehicle",q:"عند فقدان التحكم في المركبة بسبب الانزلاق يجب:",o:["الضغط بقوة على الفرامل","رفع القدم عن الوقود وتوجيه العجلات نحو الاتجاه المطلوب"],a:1,e:"الفرملة العنيفة تزيد الانزلاق، والأفضل رفع القدم عن الوقود وتصحيح الاتجاه بهدوء.",r:"قيادة ناعمة لا ردود فعل عنيفة."},
+{c:"vehicle",q:"تحميل المركبة فوق الوزن المأذون به:",o:["لا يؤثر","يطيل مسافة الفرملة ويضعف التحكم"],a:1,e:"زيادة الحمولة تؤثر على الفرامل والتوازن والتماسك وهي مخالفة.",r:"احترم الوزن المأذون."},
+{c:"vehicle",q:"الفرامل اليدوية (فرملة الوقوف) تستعمل:",o:["أثناء السير العادي","عند الوقوف خاصة على منحدر"],a:1,e:"تستعمل لتثبيت المركبة عند الوقوف وخصوصًا على المنحدرات.",r:"اركن بسرعة أولى مع الفرملة."},
+{c:"vehicle",q:"الإطارات ذات الضغط الزائد أو الناقص تؤثر على:",o:["التماسك والاستهلاك","لون المركبة"],a:0,e:"ضغط الإطارات غير المناسب يقلل التماسك ويزيد الاستهلاك والتآكل.",r:"افحص الضغط بانتظام."},
+{c:"driver",q:"تناول بعض الأدوية قبل السياقة قد:",o:["لا يؤثر","يسبب النعاس ويضعف الانتباه"],a:1,e:"بعض الأدوية تضعف اليقظة وردود الفعل، فاقرأ نشرة الدواء واستشر الطبيب.",r:"النعاس يقتل على الطريق."},
+{c:"driver",q:"زاوية الرؤية العمياء في المرايا تعالج بـ:",o:["الاكتفاء بالمرايا","الالتفات بالرأس للتأكد"],a:1,e:"المرايا لا تغطي كل المساحة، فالتفت برأسك قبل تغيير المسار.",r:"المرآة ثم الالتفات ثم الإشارة."},
+{c:"driver",q:"مسافة التوقف تساوي:",o:["مسافة رد الفعل + مسافة الفرملة","مسافة الفرملة فقط"],a:0,e:"مسافة التوقف مجموع ما تقطعه أثناء رد الفعل وما تقطعه أثناء الفرملة.",r:"السرعة تضاعف مسافة التوقف."},
+{c:"driver",q:"عند وجود مصاب في حادثة وأنت لا تملك تكوينًا في الإسعاف:",o:["أنقله فورًا","أحميه وأتصل بالنجدة دون تحريكه"],a:1,e:"تحريك مصاب قد يفاقم الإصابة، فاتصل بالنجدة وأمّن المكان.",r:"أمّن · أنذر · أسعف عند المعرفة."},
+{c:"driver",q:"عند الانعطاف إلى اليمين بالقرب من دراجة يجب:",o:["التأكد من الدراجة أولًا","الانعطاف مباشرة"],a:0,e:"الدراجات في الزاوية العمياء، فتأكد قبل الانعطاف وأعطها الأسبقية عند الحاجة.",r:"انتبه للدراجات والراجلين."},
+{c:"driver",q:"السياقة وقت الظهيرة والحرارة العالية تتطلب:",o:["الاسترخاء التام","التهوية والاستراحة وشرب الماء"],a:1,e:"الحرارة ترهق السائق فتزداد احتمالات النعاس وضعف التركيز.",r:"لا تسق وأنت منهك."},
+{c:"law",q:"السياقة بدون رخصة سياقة صالحة تعد:",o:["مخالفة وجنحة","لا شيء"],a:0,e:"لا يجوز سياقة مركبة بدون رخصة سارية تناسب الصنف، وتترتب عنها عقوبات.",r:"رخصتك سارية ومناسبة لصنف مركبتك."},
+{c:"law",q:"الفرار بعد التسبب في حادثة:",o:["مخالفة بسيطة","جريمة معاقب عليها"],a:1,e:"التخلي عن المصاب أو الهروب من موقع الحادثة جريمة تعرض صاحبها لعقوبات ثقيلة.",r:"توقف وساعد وبلّغ."},
+{c:"law",q:"عندما ينفد رصيد النقط كاملًا:",o:["أستمر في السياقة","تسحب الرخصة"],a:1,e:"عند نفاد النقط تسحب الرخصة وتتم إعادة الامتحان بعد مدة.",r:"سياقة منضبطة تحافظ على رصيدك."},
+{c:"law",q:"السير بالليل دون أضواء على الطريق خارج المدينة:",o:["مخالفة","مسموح"],a:0,e:"السير ليلًا خارج التجمعات العمرانية دون إنارة مخالفة خطيرة.",r:"أضواء مضبوطة ليلًا."},
+{c:"law",q:"من واجبات السائق عند الحادثة البسيطة:",o:["التوقف وتحرير المعاينة الودية","المغادرة بسرعة"],a:0,e:"يجب التوقف وتبادل المعلومات وتحرير محضر ودي أو إبلاغ الجهات المختصة.",r:"التوقف واجب."},
+{c:"rules",q:"عند الاقتراب من تقاطع بدون علامات، من له الأسبقية؟",o:["السائق القادم من اليمين","السائق القادم من اليسار"],a:0,e:"في غياب أي علامة تكون الأسبقية للمركبة القادمة من جهة اليمين.",r:"أسبقية اليمين هي القاعدة العامة عند غياب التشوير.",m:"كثيرون يظنون أن الأسبقية لمن وصل أولًا."},
+{c:"rules",q:"السرعة القصوى داخل المدن هي:",o:["40 km/h","60 km/h","80 km/h"],a:1,e:"تحدد السرعة داخل التجمعات السكنية في 60 km/h ما لم تُشر علامة إلى غير ذلك.",r:"داخل المدينة: 60 km/h كحد أقصى.",m:"الخلط بين حد المدينة وحد الطرق السيارة."},
+{c:"rules",q:"هل يجوز التجاوز من جهة اليمين؟",o:["نعم دائمًا","لا، إلا في حالات استثنائية"],a:1,e:"التجاوز يكون من اليسار، ولا يُسمح باليمين إلا في حالات محددة كالسير في صفوف متوازية.",r:"تجاوز من اليسار، وارجع إلى يمينك بعد الأمان.",m:"ظن أن اليمين مسموح عند بطء الطريق."},
+{c:"rules",q:"عند الدوران (الرونْد بوان) الأسبقية لمن؟",o:["للداخل إليه","للسائر داخله"],a:1,e:"المركبات الموجودة داخل الدوار لها الأسبقية، والداخل يخفض السرعة ويفسح الطريق.",r:"أعطِ الأسبقية لمن هو داخل الدوار.",m:"الدخول بسرعة اعتمادًا على أنه طريق رئيسي."},
+{c:"signs",q:"هذه العلامة تمنع ولوج الدراجات؟ (دائرة زرقاء بدراجة)",o:["نعم","لا"],a:1,e:"الدائرة الزرقاء علامة إلزام: هذا المسار مخصص للدراجات وليس ممنوعًا عليها.",r:"الدائرة الزرقاء = إلزام، والدائرة الحمراء = منع.",m:"الخلط بين لون الإلزام ولون المنع."},
+{c:"signs",q:"المثلث المقلوب بحافة حمراء يعني:",o:["قف","ليس لكم حق الأسبقية","ممنوع الدخول"],a:1,e:"تنبه هذه العلامة إلى وجوب ترك الأسبقية للمركبات الأخرى عند التقاطع.",r:"خفّض السرعة واستعد للتوقف إن لزم.",m:"ظن أنها علامة توقف إجباري."},
+{c:"signs",q:"العلامة المثلثة ذات سهم منعطف تحذّر من:",o:["منعطف خطر","ممر للراجلين"],a:0,e:"المثلث الأحمر علامة خطر، والسهم يبين اتجاه المنعطف.",r:"خفض السرعة قبل المنعطف لا داخله.",m:"الفرملة القوية داخل المنعطف."},
+{c:"signs",q:"علامة قرص أحمر وبداخله 60 تعني:",o:["السرعة الدنيا 60","السرعة القصوى 60"],a:1,e:"الأرقام داخل الدائرة الحمراء تحدد السرعة القصوى المسموح بها.",r:"لا تتجاوز السرعة المحددة.",m:"فهمها كسرعة موصى بها فقط."},
+{c:"vehicle",q:"الخلل في نظام الفرامل يؤثر فقط على مسافة التوقف؟",o:["نعم","لا"],a:1,e:"قد يؤثر على استقرار وتوازن المركبة ويجعلها تنحرف أثناء الفرملة، لذلك يجب فحص الفرامل بانتظام.",r:"فحص الفرامل بانتظام ضرورة.",m:"الاعتقاد بأن الخلل يؤثر فقط على مسافة التوقف."},
+{c:"vehicle",q:"ضغط الإطارات المنخفض يؤدي إلى:",o:["زيادة التماسك دائمًا","ضعف التحكم وزيادة الاستهلاك"],a:1,e:"الإطار منخفض الضغط يسخن أكثر ويضعف التحكم ويزيد استهلاك الوقود.",r:"افحص الضغط شهريًا.",m:"إهمال الفحص إلى أن يظهر عطب."},
+{c:"vehicle",q:"متى يجب تشغيل أضواء المرور المنخفضة؟",o:["ليلًا وعند ضعف الرؤية","فقط ليلًا"],a:0,e:"تُشغَّل ليلًا وفي الضباب والمطر وكلما ضعفت الرؤية.",r:"الرؤية الضعيفة تستوجب الأضواء.",m:"الاكتفاء بأضواء التموضع."},
+{c:"vehicle",q:"أداة تثبيت الحزام تُلزم:",o:["السائق فقط","جميع ركاب المركبة"],a:1,e:"حزام الأمان إلزامي للسائق وكل الركاب، في المقاعد الأمامية والخلفية.",r:"اربط الحزام قبل التحرك.",m:"ظن أنه للأمام فقط."},
+{c:"driver",q:"التعب أثناء السياقة لمسافات طويلة يُعالج بـ:",o:["رفع صوت الموسيقى","التوقف والراحة"],a:1,e:"التعب يقلل الانتباه وزمن رد الفعل، والحل الوحيد الفعال هو التوقف والراحة.",r:"استرح كل ساعتين تقريبًا.",m:"الاعتماد على القهوة أو الموسيقى."},
+{c:"driver",q:"المسافة الآمنة بين مركبتين تعتمد على:",o:["السرعة وحالة الطريق","لون المركبة"],a:0,e:"كلما زادت السرعة أو ساءت حالة الطريق وجب زيادة المسافة.",r:"قاعدة الثانيتين على الأقل.",m:"الالتصاق بالمركبة الأمامية."},
+{c:"driver",q:"استعمال الهاتف أثناء السياقة باليد:",o:["مسموح للضرورة","ممنوع"],a:1,e:"استعمال الهاتف باليد يشتت الانتباه وهو ممنوع ويعرض لمخالفة.",r:"أوقف المركبة في مكان آمن قبل الاتصال.",m:"الظن أن الاتصال القصير لا يشكل خطرًا."},
+{c:"driver",q:"عند الضباب الكثيف يجب:",o:["الإسراع للخروج منه","تخفيض السرعة وزيادة المسافة"],a:1,e:"الرؤية المحدودة تتطلب سرعة أقل ومسافة أمان أكبر وأضواء مناسبة.",r:"لا تستعمل الأضواء البعيدة في الضباب.",m:"استعمال الأضواء العالية."},
+{c:"law",q:"سيارة مركبة برخصة سياقة مزورة تؤدي لعقوبة حبسية أقصاها:",o:["6 أشهر","ثلاث سنوات"],a:1,e:"استعمال وثائق مزورة جريمة تعرض صاحبها لعقوبات حبسية ثقيلة.",r:"لا تتساهل أبدًا مع الوثائق المزورة.",m:"التقليل من خطورة الجريمة."},
+{c:"law",q:"السياقة تحت تأثير الكحول:",o:["مخالفة وجنحة يعاقب عليها","مسموحة بكمية قليلة"],a:0,e:"السياقة في حالة سكر جنحة تعرض السائق للغرامة وسحب الرخصة وربما الحبس.",r:"لا كحول عند السياقة.",m:"ظن أن الكمية القليلة لا تؤثر."},
+{c:"law",q:"تجاوز الضوء الأحمر يعد:",o:["مخالفة جسيمة","ملاحظة بسيطة"],a:0,e:"عدم احترام ضوء المرور يعرض لغرامة وسحب نقاط ويهدد سلامة الجميع.",r:"الأحمر = توقف كامل.",m:"المرور بسرعة عند الأصفر."},
+{c:"law",q:"وثائق المركبة التي يجب حملها:",o:["الرخصة والبطاقة الرمادية والتأمين","الرخصة فقط"],a:0,e:"يجب حمل رخصة السياقة والبطاقة الرمادية وشهادة التأمين عند كل سياقة.",r:"تفقد وثائقك قبل الانطلاق.",m:"ترك الوثائق في المنزل."}
+];
+var K="#1b1b1b",RD="#d62d20",W="#fff",MR="translate(100 0) scale(-1 1)",SL='<path d="M22 22 L78 78" stroke="#d62d20" stroke-width="9"/>';
+function sv(x){return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+x+'</svg>'}
+function G(x,c,t){return '<g fill="'+c+'" stroke="'+c+'" stroke-width="0"'+(t?' transform="'+t+'"':'')+'>'+x+'</g>'}
+var P={
+car:'<rect x="24" y="46" width="52" height="16" rx="5"/><path d="M32 46 L40 33 H60 L68 46Z"/><circle cx="35" cy="64" r="6"/><circle cx="65" cy="64" r="6"/>',
+truck:'<rect x="18" y="38" width="38" height="26"/><path d="M58 46 H72 L82 58 V64 H58Z"/><circle cx="32" cy="68" r="6"/><circle cx="70" cy="68" r="6"/>',
+bus:'<rect x="16" y="36" width="68" height="30" rx="5"/><circle cx="32" cy="68" r="6"/><circle cx="68" cy="68" r="6"/>',
+moto:'<circle cx="30" cy="66" r="10" fill="none" stroke-width="5"/><circle cx="70" cy="66" r="10" fill="none" stroke-width="5"/><path d="M30 66 L46 46 H60 L70 66 M42 46 L38 36 H48" fill="none" stroke-width="5"/>',
+bike:'<circle cx="30" cy="62" r="13" fill="none" stroke-width="5"/><circle cx="70" cy="62" r="13" fill="none" stroke-width="5"/><path d="M30 62 L44 40 H62 L70 62 M44 40 L50 62 L62 40 M40 34 H48" fill="none" stroke-width="5" stroke-linejoin="round"/>',
+ped:'<circle cx="50" cy="26" r="7"/><path d="M50 36 V60 M50 42 L38 54 M50 42 L62 54 M50 60 L40 80 M50 60 L60 80" fill="none" stroke-width="7" stroke-linecap="round"/>',
+cow:'<rect x="24" y="42" width="44" height="18" rx="6"/><rect x="28" y="58" width="5" height="16"/><rect x="58" y="58" width="5" height="16"/><circle cx="74" cy="44" r="8"/>',
+deer:'<rect x="24" y="46" width="40" height="14" rx="6"/><rect x="28" y="58" width="4" height="18"/><rect x="56" y="58" width="4" height="18"/><circle cx="70" cy="40" r="6"/><path d="M62 44 L66 36 M70 34 L66 20 M70 34 L80 22" fill="none" stroke-width="4"/>',
+curve:'<path d="M38 82 V58 Q38 40 60 38" fill="none" stroke-width="9"/><path d="M56 24 L74 38 L56 52Z"/>',
+zig:'<path d="M42 84 V68 L58 56 V40 L42 28" fill="none" stroke-width="9" stroke-linejoin="round"/><path d="M34 34 L44 20 L52 36Z"/>',
+nar2:'<path d="M36 84 Q48 54 38 22 M64 84 Q52 54 62 22" fill="none" stroke-width="9"/>',
+nar1:'<path d="M34 84 V22 M66 84 Q54 54 62 22" fill="none" stroke-width="9"/>',
+hump:'<path d="M16 78 Q50 20 84 78Z"/>',
+wave:'<path d="M24 84 q8 -8 16 0 t16 0 t16 0" fill="none" stroke-width="5"/>',
+rock:'<polygon points="28,82 82,82 82,36"/><circle cx="26" cy="34" r="5"/><circle cx="40" cy="48" r="5"/>',
+light:'<rect x="40" y="22" width="20" height="58" rx="5" fill="#222"/><circle cx="50" cy="34" r="6" fill="#e53935"/><circle cx="50" cy="51" r="6" fill="#fbc02d"/><circle cx="50" cy="68" r="6" fill="#2e7d32"/>',
+two:'<path d="M36 80 V26 M36 26 L26 40 M36 26 L46 40 M64 24 V78 M64 78 L54 64 M64 78 L74 64" fill="none" stroke-width="7" stroke-linecap="round"/>',
+wind:'<path d="M28 82 V24" fill="none" stroke-width="5"/><path d="M30 28 L78 38 L30 52Z"/>',
+fence:'<path d="M26 80 V28 M42 80 V28 M58 80 V28 M74 80 V28 M18 46 H82 M18 62 H82" fill="none" stroke-width="6"/>',
+loco:'<rect x="24" y="44" width="44" height="22"/><rect x="40" y="28" width="14" height="18"/><rect x="64" y="52" width="14" height="14"/><circle cx="34" cy="72" r="6"/><circle cx="58" cy="72" r="6"/>',
+work:'<circle cx="36" cy="30" r="6"/><path d="M36 38 V58 L26 76 M36 58 L48 76 M36 44 L52 52" fill="none" stroke-width="6" stroke-linecap="round"/><polygon points="48,78 66,56 88,78"/>',
+excl:'<rect x="45" y="22" width="10" height="38" rx="4"/><circle cx="50" cy="74" r="7"/>',
+ring:'<circle cx="50" cy="52" r="24" fill="none" stroke-width="8" stroke-dasharray="34 8"/><polygon points="50,20 64,30 50,40"/>',
+cross:'<rect x="45" y="22" width="10" height="58"/><rect x="26" y="48" width="48" height="6"/>',
+x:'<path d="M30 30 L70 76 M70 30 L30 76" fill="none" stroke-width="10"/>',
+arr:'<path d="M50 80 V26 M50 26 L32 46 M50 26 L68 46" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+turn:'<path d="M36 80 V52 Q36 38 50 38 H66 M54 22 L70 38 L54 54" fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>',
+rbt:'<circle cx="50" cy="50" r="24" fill="none" stroke-width="9" stroke-dasharray="36 6"/><polygon points="50,16 66,28 50,40"/>',
+uturn:'<path d="M34 80 V42 Q34 26 50 26 Q66 26 66 42 V60 M56 52 L66 64 L76 52" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+horn:'<path d="M26 40 H40 L62 26 V74 L40 60 H26Z"/>',
+tractor:'<circle cx="34" cy="62" r="12"/><circle cx="68" cy="68" r="8"/><rect x="30" y="38" width="30" height="16"/><rect x="52" y="28" width="6" height="14"/>'};
+function slope(n,up){return up?'<polygon points="18,80 82,80 82,40"/><text x="62" y="76" font-size="20" font-weight="800" fill="#fff" stroke-width="0" text-anchor="middle">'+n+'%</text>':'<polygon points="18,40 18,80 82,80"/><text x="38" y="76" font-size="20" font-weight="800" fill="#fff" stroke-width="0" text-anchor="middle">'+n+'%</text>'}
+function tri(g){return sv('<polygon points="50,8 95,88 5,88" fill="#fff" stroke="'+RD+'" stroke-width="9" stroke-linejoin="round"/><g transform="translate(50 62) scale(.56) translate(-50 -50)">'+g+'</g>')}
+function ban(g,ex){return sv('<circle cx="50" cy="50" r="43" fill="#fff" stroke="'+RD+'" stroke-width="10"/><g transform="translate(50 50) scale(.62) translate(-50 -50)">'+g+'</g>'+(ex||''))}
+function obl(g){return sv('<circle cx="50" cy="50" r="46" fill="#1565c0"/><g transform="translate(50 50) scale(.66) translate(-50 -50)">'+g+'</g>')}
+function box(x){return sv('<rect x="6" y="6" width="88" height="88" rx="10" fill="#1565c0"/>'+x)}
+function rt(t,bg,fg,fs){return sv('<rect x="8" y="26" width="84" height="48" rx="3" fill="'+bg+'" stroke="#000" stroke-width="3"/><text x="50" y="59" font-size="'+fs+'" font-weight="800" text-anchor="middle" fill="'+fg+'">'+t+'</text>')}
+function spd(t,fs,col,bg){return sv('<circle cx="50" cy="50" r="43" fill="'+(bg||"#fff")+'" stroke="'+(col||RD)+'" stroke-width="10"/><text x="50" y="'+(50+fs*.35)+'" font-size="'+fs+'" font-weight="800" text-anchor="middle" fill="'+(bg?"#fff":K)+'">'+t+'</text>')}
+function cars(a,b,tall){return sv('<circle cx="50" cy="50" r="43" fill="#fff" stroke="'+RD+'" stroke-width="10"/><rect x="18" y="'+(tall?38:44)+'" width="28" height="'+(tall?26:18)+'" rx="5" fill="'+a+'"/><rect x="54" y="44" width="28" height="18" rx="5" fill="'+b+'"/>')}
+function endW(i,tx){return sv('<clipPath id="cc"><circle cx="50" cy="50" r="44"/></clipPath><circle cx="50" cy="50" r="44" fill="#fff" stroke="#000" stroke-width="3"/>'+i+'<path d="M18 82 L82 18 M30 92 L92 30 M8 70 L70 8" stroke="#000" stroke-width="5" clip-path="url(#cc)"/>')}
+function city(x){return sv('<rect x="6" y="22" width="88" height="56" rx="4" fill="#fff" stroke="'+RD+'" stroke-width="4"/><text x="50" y="46" font-size="20" font-weight="800" text-anchor="middle" fill="#000">طانطان</text><text x="50" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="#000">TANTAN</text>'+(x?'<path d="M10 76 L90 24" stroke="'+RD+'" stroke-width="4"/>':''))}
+var DIA='<polygon points="50,6 94,50 50,94 6,50" fill="#fff" stroke="#000" stroke-width="4"/><polygon points="50,17 83,50 50,83 17,50" fill="#f5c518"/>';
+var SG=[];function add(c,n,s,h){SG.push({c:c,n:n,s:s,h:h})}
+add("danger","منعطف إلى اليمين",tri(G(P.curve,K)),1);add("danger","منعطف إلى اليسار",tri(G(P.curve,K,MR)),1);
+add("danger","سلسلة منعطفات أولها على اليسار",tri(G(P.zig,K)));add("danger","سلسلة منعطفات أولها على اليمين",tri(G(P.zig,K,MR)));
+add("danger","طريق ضيق على الجانبين",tri(G(P.nar2,K)));add("danger","طريق ضيق إلى اليمين",tri(G(P.nar1,K)));add("danger","طريق ضيق إلى اليسار",tri(G(P.nar1,K,MR)));
+add("danger","صعود خطير بنسبة 6%",tri(G(slope(6,1),K)));add("danger","نزول خطير بنسبة 10%",tri(G(slope(10,0),K)));
+add("danger","مطب أو كشك السرعة",tri(G(P.hump,K)));add("danger","طريق زلق",tri(G('<g transform="translate(0 -10)">'+P.car+'</g>'+P.wave,K)));
+add("danger","خطر سقوط الحجارة",tri(G(P.rock,K)));add("danger","ممر للراجلين (خطر)",tri(G(P.ped,K)),1);
+add("danger","منطقة يرتادها الأطفال",tri(G('<g transform="translate(-12 0)">'+P.ped+'</g><g transform="translate(34 30) scale(.6)">'+P.ped+'</g>',K)));
+add("danger","خطر خروج الدراجات",tri(G(P.bike,K)));add("danger","خطر مرور الحيوانات الأليفة",tri(G(P.cow,K)),1);add("danger","خطر مرور الحيوانات البرية",tri(G(P.deer,K)));
+add("danger","إعلان الإشارات الضوئية",tri(P.light),1);add("danger","حركة المرور في كلا الاتجاهين",tri(G(P.two,K)));add("danger","خطر الرياح الجانبية",tri(G(P.wind,K)));
+add("danger","معبر المستوى مع الحواجز",tri(G(P.fence,K)),1);add("danger","معبر المستوى بدون حواجز",tri(G(P.loco,K)));
+add("danger","أشغال على الطريق",tri(G(P.work,K)));add("danger","مخاطر مختلفة",tri(G(P.excl,K)));add("danger","إعلان عن دوار",tri(G(P.ring,K)));
+add("prio","الطريق ذو الأولوية",sv(DIA),1);add("prio","نهاية الطريق ذات الأولوية",sv(DIA+'<path d="M24 76 L76 24" stroke="#000" stroke-width="8"/>'));
+add("prio","أفسح الطريق",sv('<polygon points="6,12 94,12 50,90" fill="#fff" stroke="'+RD+'" stroke-width="10" stroke-linejoin="round"/>'),1);
+add("prio","إيقاف الإشارة (STOP)",sv('<polygon points="30,6 70,6 94,30 94,70 70,94 30,94 6,70 6,30" fill="'+RD+'" stroke="#fff" stroke-width="3"/><text x="50" y="60" font-size="24" font-weight="800" text-anchor="middle" fill="#fff">STOP</text>'),1);add("prio","إيقاف الإشارة (قف)",sv('<polygon points="30,6 70,6 94,30 94,70 70,94 30,94 6,70 6,30" fill="'+RD+'" stroke="#fff" stroke-width="3"/><text x="50" y="62" font-size="34" font-weight="800" text-anchor="middle" fill="#fff">قف</text>'),1);
+add("prio","التقاطع مع أولوية المرور",tri(G(P.cross,K)));add("prio","العبور مع الأولوية على اليمين",tri(G(P.x,K)));
+add("ban","اتجاه ممنوع (ممنوع الدخول)",sv('<circle cx="50" cy="50" r="44" fill="'+RD+'"/><rect x="20" y="42" width="60" height="16" fill="#fff"/>'),1);
+add("ban","حركة المرور ممنوعة في كلا الاتجاهين",sv('<circle cx="50" cy="50" r="42" fill="#fff" stroke="'+RD+'" stroke-width="12"/>'));
+add("ban","الدخول ممنوع للحافلات",ban(G(P.bus,K)));add("ban","ممنوع دخول الدراجات",ban(G(P.bike,K)));add("ban","ممنوع دخول الدراجات النارية",ban(G(P.moto,K)));
+add("ban","الدخول محظور إلى السيارات",ban(G(P.car,K)));add("ban","الدخول ممنوع للشاحنات",ban(G(P.truck,K)));add("ban","الدخول ممنوع للمشاة",ban(G(P.ped,K)));
+add("ban","حظر دخول الجرارات والمركبات الزراعية",ban(G(P.tractor,K)));add("ban","لا عودة (ممنوع الالتفاف)",ban(G(P.uturn,K),SL));
+add("ban","لا انعطاف لليمين",ban(G(P.turn,K),SL));add("ban","لا انعطاف إلى اليسار",ban(G(P.turn,K,MR),SL));
+add("ban","ممنوع التجاوز",cars(RD,K),1);add("ban","حظر تجاوز الشاحنات",cars(RD,K,1));add("ban","حظر استخدام الإشارات الصوتية",ban(G(P.horn,K),SL));
+add("ban","ممنوع التوقف والوقوف",sv('<circle cx="50" cy="50" r="44" fill="#1565c0" stroke="'+RD+'" stroke-width="8"/><path d="M26 26 L74 74 M74 26 L26 74" stroke="'+RD+'" stroke-width="9"/>'),1);
+add("ban","ممنوع الوقوف",sv('<circle cx="50" cy="50" r="44" fill="#1565c0" stroke="'+RD+'" stroke-width="8"/><path d="M24 76 L76 24" stroke="'+RD+'" stroke-width="9"/>'),1);
+[20,30,40,60,80,100,120].forEach(function(n){add("ban","حد السرعة "+n,spd(n,n>99?32:38),n==60?1:0)});
+add("ban","حد الارتفاع 4,5 m",spd("4,5m",26));add("ban","حد العرض 2,5 m",spd("2,5m",26));add("ban","حد الوزن 5,5 t",spd("5,5t",26));
+[20,40,60,80,100].forEach(function(n){add("end","نهاية الحد الأقصى للسرعة عند "+n,endW('<text x="50" y="'+(50+(n>99?11:13))+'" font-size="'+(n>99?32:38)+'" font-weight="800" text-anchor="middle" fill="#777">'+n+'</text>'))});
+add("end","نهاية حظر التجاوز",endW('<rect x="18" y="44" width="28" height="18" rx="5" fill="#999"/><rect x="54" y="44" width="28" height="18" rx="5" fill="#999"/>'));
+add("end","نهاية كل حظر",endW(''));add("end","نهاية حظر استخدام الجرس",endW(G(P.horn,"#777")));
+add("obl","الالتزام بالانعطاف إلى اليمين",obl(G(P.arr,W,"rotate(90 50 50)")));add("obl","اتجاه إلزامي على اليسار",obl(G(P.arr,W,"rotate(-90 50 50)")));
+add("obl","الاتجاه المطلوب للأمام مباشرة",obl(G(P.arr,W)));add("obl","التوجيه الإلزامي على اليمين",obl(G(P.turn,W)));add("obl","التوجيه الإلزامي على اليسار",obl(G(P.turn,W,MR)));
+add("obl","دوار إلزامي",obl(G(P.rbt,W)));add("obl","المسار الإلزامي للدراجات",obl(G(P.bike,W)));add("obl","مسار إلزامي للمشاة",obl(G(P.ped,W)));add("obl","مسار الحافلات الإلزامي",obl(G(P.bus,W)));
+add("obl","الحد الأدنى الإلزامي للسرعة 30",spd(30,38,"#1565c0","#1565c0"));
+add("info","ممر للراجلين",box('<polygon points="50,14 88,84 12,84" fill="#fff"/><g transform="translate(50 62) scale(.4) translate(-50 -50)">'+G(P.ped,K)+'</g>'),1);
+add("info","موقف السيارات",box('<text x="50" y="74" font-size="68" font-weight="800" text-anchor="middle" fill="#fff">P</text>'),1);add("info","مستشفى",box('<text x="50" y="74" font-size="68" font-weight="800" text-anchor="middle" fill="#fff">H</text>'));
+add("loc","الطريق الوطني رقم 2",rt("2","#d62d20","#fff",44));add("loc","الطريق الإقليمي رقم 312",rt("312","#f5c518","#000",34));add("loc","الطريق الإقليمي رقم 5311",rt("5311","#fff","#000",30));add("loc","طريق الغابة رقم 16",rt("16","#1a9b3a","#fff",40));
+add("loc","الطريق السيار A2",sv('<rect x="6" y="6" width="88" height="88" rx="6" fill="#1565c0"/><text x="50" y="40" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">A 2</text><text x="50" y="76" font-size="38" font-weight="800" text-anchor="middle" fill="#fff">51</text>'));
+add("loc","دخول مدينة طانطان",city(0));add("loc","نهاية تجمع طانطان",city(1));
+var CN={danger:"الخطر",prio:"الأسبقية",ban:"الحظر",end:"نهاية الحظر",obl:"الالتزام",info:"الإعلام",loc:"الموقع",pol:"إشارات الشرطي",mark:"العلامات الأرضية"};
+var CD={danger:"علامة خطر مثلثة: تنذر بوجود خطر وتشير إلى طبيعته. خفّض السرعة وكن حذرًا.",prio:"علامة أسبقية: تحدد من له الأولوية عند التقاطع.",ban:"علامة منع دائرية: احترم المنع إلى حين علامة نهايته.",end:"علامة نهاية المنع: ينتهي مفعول المنع السابق.",obl:"علامة إلزام زرقاء: الأمر إلزامي ولا تجوز مخالفته.",info:"علامة إعلام مربعة: تعطي معلومة مفيدة للسائق.",loc:"علامة موقع وإرشاد: تحدد الطريق أو المدينة أو الاتجاه.",pol:"إشارة يدوية من شرطي المرور: لها أولوية على الإشارات الضوئية والعلامات، وتُحترم فورًا.",mark:"علامة أرضية على سطح الطريق: تنظم المسارات والتجاوز والوقوف والتوقف."};
+
+/* ---- إشارات الشرطي ---- */
+function COP(arm){return sv('<rect width="100" height="100" fill="#f4f7f5"/><g transform="translate(50 56)"><circle cx="0" cy="-22" r="7.5" fill="#e8c9a0"/><path d="M-10 -30 h20 v-6 h-20z" fill="#22344a"/><rect x="-9" y="-13" width="18" height="25" rx="4" fill="#22344a"/><rect x="-6" y="12" width="5" height="17" fill="#22344a"/><rect x="1" y="12" width="5" height="17" fill="#22344a"/>'+arm+'</g>')}
+var ARM_UP='<rect x="6" y="-44" width="6" height="30" rx="3" fill="#22344a"/>';
+var ARM_SIDE='<rect x="6" y="-14" width="30" height="6" rx="3" fill="#22344a"/>';
+var ARM_FWD='<rect x="6" y="-20" width="24" height="6" rx="3" transform="rotate(-18 6 -17)" fill="#22344a"/>';
+add("pol","الذراع مرفوعة عموديًا: توقف",COP(ARM_UP),1);
+add("pol","الذراع ممدودة أفقيًا: المرور في الاتجاه الموازي",COP(ARM_SIDE));
+add("pol","الإشارة من الأمام: توقف للقادمين من الأمام",COP(ARM_FWD));
+add("pol","الإشارة باليد نحو الأرض: خفّض السرعة",COP('<rect x="6" y="-8" width="20" height="6" rx="3" transform="rotate(35 6 -5)" fill="#22344a"/>'));
+/* ---- العلامات الأرضية ---- */
+function MARK(inner){return sv('<rect width="100" height="100" fill="#4b4b4b"/>'+inner)}
+add("mark","خط متصل: التجاوز ممنوع",MARK('<rect x="45" y="6" width="9" height="88" fill="#fff"/>'),1);
+add("mark","خط متقطع: التجاوز مسموح",MARK('<g fill="#fff"><rect x="45" y="8" width="9" height="18"/><rect x="45" y="36" width="9" height="18"/><rect x="45" y="64" width="9" height="18"/></g>'));
+add("mark","خط مزدوج متصل: ممنوع التجاوز في الاتجاهين",MARK('<rect x="37" y="6" width="9" height="88" fill="#fff"/><rect x="54" y="6" width="9" height="88" fill="#fff"/>'));
+add("mark","خط أصفر متعرج: الوقوف ممنوع",MARK('<path d="M38 92 L62 82 L38 72 L62 62 L38 52 L62 42 L38 32 L62 22" stroke="#e8b93b" stroke-width="8" fill="none" stroke-linejoin="round"/>'));
+add("mark","ممر الراجلين: خطوط عريضة",MARK('<g fill="#fff"><rect x="10" y="30" width="12" height="40"/><rect x="28" y="30" width="12" height="40"/><rect x="46" y="30" width="12" height="40"/><rect x="64" y="30" width="12" height="40"/><rect x="82" y="30" width="12" height="40"/></g>'));
+add("mark","سهم الاتجاه: المسار إلزامي",MARK('<path d="M50 92 V42" stroke="#fff" stroke-width="10"/><path d="M50 18 L30 46 H70 Z" fill="#fff"/>'));
+add("mark","خط التوقف: توقف قبل الخط",MARK('<rect x="8" y="62" width="84" height="12" fill="#fff"/><rect y="6" width="100" height="46" fill="#4b4b4b"/>'));
+
+Q.push(
+{c:"rules",q:"أي من هذه الحالات تفرض عليك تخفيض السرعة؟",o:["الاقتراب من مدرسة","طريق جاف وواضح","ضباب كثيف","طريق سيار فارغ"],a:[0,2],e:"المدرسة والضباب كيقللو الرؤية ويزيدو احتمال المفاجأة، فخاصك تخفض السرعة فيهما. الطريق الجاف والفارغ ما كيفرضش عليك التخفيض.",r:"خفّض السرعة كلما نقصت الرؤية أو زاد احتمال وجود شخص."},
+{c:"law",q:"أي من هذه الوثائق يجب أن تكون معك في المركبة؟",o:["رخصة السياقة","بطاقة الوقود","البطاقة الرمادية","شهادة التأمين"],a:[0,2,3],e:"الرخصة والبطاقة الرمادية وشهادة التأمين هي الوثائق الثلاث الإلزامية. بطاقة الوقود ماشي وثيقة قانونية.",r:"ثلاثة دايما: الرخصة + الرمادية + التأمين."},
+{c:"driver",q:"أي من هذه العناصر تؤثر على مسافة التوقف؟",o:["سرعة المركبة","لون المركبة","حالة الفرامل والإطارات","حالة الطريق والجو"],a:[0,2,3],e:"مسافة التوقف = مسافة رد الفعل + مسافة الفرملة. السرعة وحالة الفرامل والإطارات والطريق كلهم كيأثرو فيها، واللون ما عندو علاقة.",r:"مسافة التوقف كتكبر مع السرعة، وكتكبر أكثر فالمطر والفرامل المستهلكة."},
+{c:"rules",q:"في أي من هذه الحالات يُمنع التجاوز؟",o:["عند ممر الراجلين","فخط متصل","على طريق سيار بخط متقطع","عند تقاطع بدون رؤية واضحة"],a:[0,1,3],e:"التجاوز ممنوع عند ممر الراجلين وفالخط المتصل وعند تقاطع ما فيهش رؤية. الخط المتقطع كيسمح بيه إلا كانت الشروط آمنة.",r:"ما تتجاوزش: ممر، خط متصل، تقاطع بلا رؤية، ولا منعرج بلا رؤية."},
+{c:"law",q:"أي من هذه السلوكيات تُعد سياقة خطيرة؟",o:["استعمال الهاتف باليد","الالتزام بالسرعة المحددة","السياقة تحت تأثير الكحول","احترام مسافة الأمان"],a:[0,2],e:"الهاتف باليد والكحول كيضعفو الانتباه والرد، وهوما من أخطر السلوكيات. الالتزام بالسرعة ومسافة الأمان هوما السلوك الصحيح.",r:"كل حاجة كتحيد يديك ولا عقلك من الطريق = خطر."},
+{c:"rules",q:"أي من هذه الحالات تمنع الوقوف؟",o:["أمام ممر الراجلين","فمكان مخصص للوقوف","على الرصيف","عند مدخل مرفق عمومي"],a:[0,2,3],e:"الوقوف ممنوع فوق ممر الراجلين وعلى الرصيف وأمام مداخل المرافق. المكان المخصص للوقوف هو المكان الوحيد المسموح.",r:"الوقوف كيحتاج بلاصة مسموحة وعلامة واضحة، ماشي غير أي بلاصة."},
+{c:"vehicle",q:"أي من هذه الأخطاء تزيد من خطر الانزلاق؟",o:["إطارات مستهلكة","ضغط إطارات صحيح","سرعة كبيرة فالمطر","فرملة مفاجئة على طريق مبلل"],a:[0,2,3],e:"الإطارات المستهلكة والسرعة والفرملة المفاجئة فطريق مبلل كيقللو التماسك. الضغط الصحيح كيحمي من الانزلاق.",r:"فالمطر: سرعة أقل، فرملة ناعمة، ومسافة أكبر."},
+{c:"vehicle",q:"أي من هذه الحالات تُوجب استعمال الأضواء المنخفضة؟",o:["الليل خارج المدينة","نهارًا فضوء كافٍ","الضباب الكثيف","داخل نفق مضاء جزئيًا"],a:[0,2,3],e:"الليل خارج المدينة والضباب والنفق كيطلبو الأضواء المنخفضة باش تشوف وتشوفك. فالنهار بضوء كافٍ ما تحتاجهاش.",r:"الضوء المنخفض = تشوف وتشوفك بلا ما تبهّر الآخرين."},
+{c:"driver",q:"أي من هذه التصرفات صحيحة عند وقوع حادثة؟",o:["تأمين المكان وإشعال الأضواء","الهروب لتجنب المسؤولية","إسعاف المصابين إن أمكن","الاتصال بالسلطات"],a:[0,2,3],e:"تأمين المكان، الإسعاف، والاتصال بالسلطات هوما التصرف الصحيح. الهروب جريمة كتزيد العقوبة.",r:"أمّن، ساعد، اتصل. والهروب ممنوع."},
+{c:"law",q:"أي من هذه الحالات تُعد مخالفة جسيمة؟",o:["تجاوز الضوء الأحمر","عدم حمل رخصة السياقة","السياقة فاتجاه ممنوع","تجاوز السرعة بـ5 كم/س فطريق فارغ"],a:[0,2],e:"تجاوز الأحمر والسياقة فاتجاه ممنوع كيعرضو سلامة الآخرين وكيتعاقبو عليهم بجسامة. عدم حمل الرخصة مخالفة ولكن ماشي بنفس الخطورة، والسرعة الصغيرة كتتعاقب بغرامة.",r:"المخالفة الجسيمة = خطر مباشر على الآخرين."}
+);
+
+Q.push(
+/* ---- قواعد السير ---- */
+{c:"rules",q:"عند الاقتراب من ممر الراجلين بلا إشارة ضوئية، والأسبقية لمن؟",o:["للراجلين اللي كيعبرو ولا على وشك يعبرو","للسیارة دايما","للدراجات","لللي كيجي من اليمين"],a:0,e:"ممر الراجلين بلا إشارة: الراجل اللي كيعبر ولا على وشك يعبر عندو الأسبقية، وخاصك توقف.",r:"ممر الراجلين = أسبقية للراجل."},
+{c:"rules",q:"فطريق بخط مزدوج متصل، التجاوز:",o:["ممنوع فالاتجاهين","مسموح إلا كانت الطريق خاوية","مسموح غير فالنهار","مسموح للدراجات فقط"],a:0,e:"الخط المزدوج المتصل كيفصل الاتجاهين وكيمنع التجاوز فالجوج.",r:"خط مزدوج متصل = منع مطلق للتجاوز."},
+{c:"rules",q:"ملي كتدخل لدوار (رونْد بوان)، الأسبقية لمن؟",o:["للمركبات اللي راهم داخلين الدوار","للي كيدخل","للي كيجي من اليمين","للي كيجي من اليسار"],a:0,e:"اللي داخل الدوار عندو الأسبقية، ونتا كتفسح ليه قبل ما تدخل.",r:"داخل الدوار قبل، ومن بعد نتا."},
+{c:"rules",q:"قبل ما تبدل المسار، شنو خاصك تدير؟",o:["تشعل الإشارة وتتأكد من الزاوية الميتة","تبدل دغيا باش ما تعطلش اللي موراك","تزيد فالسرعة","تضرب المنبه"],a:0,e:"الإشارة أولا، من بعد التحقق من المرايا والنظر المباشر باش ما تكونش شي مركبة فالزاوية الميتة.",r:"إشارة + تحقق + من بعد بدّل."},
+{c:"rules",q:"السرعة فالمنعطفات خاصها تكون:",o:["مخففة قبل المنعطف","بحال فطريق مستقيم","مرتفعة باش يتوازن","ما كاينش قاعدة"],a:0,e:"كتخفض السرعة قبل ما تدخل للمنعطف، ماشي وسطه، حيت الفرملة فالمنعطف كتقلل التماسك.",r:"فرمل قبل، ماشي فوسط المنعطف."},
+{c:"rules",q:"وقفت فمنحدر، شنو خاصك تدير؟",o:["فرملة اليد والعجلات موجّهة نحو الرصيف","غير فرملة اليد","تخلي الماكينة فالسرعة الفارغة بلا فرملة","تحيد المفتاح"],a:0,e:"فرملة اليد ضرورية، وزيد وجّه العجلات نحو الرصيف باش السيارة ما تمشيش إلا تحركت.",r:"منحدر: فرملة يد + عجلات موجّهة."},
+{c:"rules",q:"داخل نفق، شنو خاصك تدير؟",o:["تشعل الأضواء المنخفضة وتحافظ على مسافة أمان","تشعل الأضواء البعيدة","تطفي الأضواء إلا كان النفق مضاء","تزيد فالسرعة"],a:0,e:"النفق كيطلب الأضواء المنخفضة دايما، ومسافة أمان أكبر حيت الرؤية محدودة.",r:"نفق = ضوء منخفض + مسافة."},
+{c:"rules",q:"فطريق مبلل، مسافة الأمان:",o:["كتزيد على العادة","كتبقى بحالها","كتنقص","ما عندها علاقة"],a:0,e:"المطر كيزيد مسافة الفرملة، فمسافة الأمان خاصها تكبر.",r:"مطر = مسافة أكبر وسرعة أقل."},
+/* ---- المركبة ---- */
+{c:"vehicle",q:"ضغط الإطارات كيتقاس:",o:["والإطارات باردة","من بعد مسافة طويلة","فالنهار الحار فقط","والمحرك خدام"],a:0,e:"القياس الصحيح هو والإطارات باردة، حيت الحرارة كترفع الضغط وكتعطي قراءة غالطة.",r:"قياس الضغط دايما على البارد."},
+{c:"vehicle",q:"مستوى زيت المحرك كيتفحص:",o:["وأرضية مستوية والمحرك بارد","والماكينة خدامة","فأي وقت","غير ملي تشعل ضوء الزيت"],a:0,e:"الأرضية المستوية والمحرك بارد كيعطيو قراءة صحيحة على عصا القياس.",r:"زيت: أرضية مستوية + محرك بارد."},
+{c:"vehicle",q:"الفرامل ABS فحالة فرملة قوية:",o:["تضغط بقوة وثبات بلا ما ترخي","تضغط وترخي بسرعة","تفرمل بالفرملة اليد","تزيد فالسرعة"],a:0,e:"ABS كيمنع قفل العجلات، فالمطلوب ضغط قوي ومستمر على الدواسة.",r:"ABS: اضغط وثبّت."},
+{c:"vehicle",q:"العجلة الاحتياطية خاصها تكون:",o:["سليمة وبضغط صحيح","فارغة باش تاخد بلاصة أقل","بلا ضغط ما يهمش","مستعملة باش تكون رخيصة"],a:0,e:"العجلة الاحتياطية اللي ما فيها ضغط ما كتنفعش فالوقت اللي كتحتاجها فيه.",r:"فحص العجلة الاحتياطية مرة فالشهر."},
+{c:"vehicle",q:"أضواء الفرامل خاصها:",o:["تُفحص بانتظام وتخدم","تُستعمل غير فالليل","ما كايناش فالماكينات القديمة","تشتغل مع الأضواء البعيدة"],a:0,e:"أضواء الفرامل كتنذر اللي موراك، وخلل فيها خطر كبير. فحصها من وقت لوقت.",r:"ضوء الفرامل = إنذار للآخرين."},
+{c:"vehicle",q:"حزام الأمان إلزامي:",o:["للركاب فالمقاعد الأمامية والخلفية","للسائق فقط","فالطريق السيار فقط","ما هوش إلزامي داخل المدينة"],a:0,e:"الحزام إلزامي للسائق ولجميع الركاب فالأمام والخلف.",r:"الحزام للجميع، فأي بلاصة."},
+{c:"vehicle",q:"تحميل الأمتعة خاصو يكون:",o:["موزع بشكل متوازن ومربوط","كله فالجهة اليمنى","فوق السقف دايما","بلا ربط إلا كان ثقيل"],a:0,e:"التوزيع المتوازن والربط المحكم كيمنعو اختلال التوازن وسقوط الحمولة.",r:"وزّع وربط قبل ما تنطلق."},
+{c:"vehicle",q:"ملي تشعل الماكينة فالصباح:",o:["تسنى شي ثواني ومن بعد مشي بهدوء","تسناها 10 دقائق فبلاصتها","تزيد فالسرعة دغيا","تطفيها وتعاود"],a:0,e:"التسخين الطويل ما ضروريش، بضع ثواني ومن بعد قيادة هادية حتى تسخن.",r:"تسخين قصير + قيادة هادية."},
+/* ---- السائق ---- */
+{c:"driver",q:"ملي تحس بالنعاس فالطريق:",o:["توقف وترتاح","تحل الشيشوار وتكمل","تزيد فالسرعة باش توصل بسرعة","تشرب قهوة وتكمل بلا توقف"],a:0,e:"النعاس ما كيتغلبش بالقهوة ولا بالهواء، الحل الوحيد هو التوقف والراحة.",r:"نعاس = توقف، ماشي مقاومة."},
+{c:"driver",q:"الزاوية الميتة كتتحقق منها:",o:["بالنظر المباشر ماشي بالمرايا فقط","بالمرايا فقط","ما كايناش فالسيارات الحديثة","بالتلفون"],a:0,e:"المرايا ما كتغطيش الزاوية الميتة، خاصك تدور راسك وتشوف بعينيك.",r:"مرايا + نظرة مباشرة."},
+{c:"driver",q:"مسافة الأمان فظروف عادية:",o:["ثانيتين على الأقل","نص ثانية","بحسب لون الطريق","ما كاينش قاعدة"],a:0,e:"قاعدة الثانيتين كتعطيك وقت باش تتفاعل. فالمطر ولا فالليل زيد أكثر.",r:"ثانيتين فأحسن الظروف."},
+{c:"driver",q:"استعمال الهاتف باليد أثناء السياقة:",o:["ممنوع","مسموح فالطريق السيار","مسموح إلا كانت المكالمة قصيرة","مسموح فالليل"],a:0,e:"الهاتف كيحيد الانتباه واليدين، وهو من أسباب الحوادث الأولى.",r:"الهاتف باليد ممنوع."},
+{c:"driver",q:"السياقة فالليل كتطلب:",o:["سرعة أقل وتركيز أكبر","نفس السرعة ديال النهار","أضواء بعيدة دايما","تخفيف الأضواء باش ما تبهّرش"],a:0,e:"الرؤية فالليل محدودة، فخاصك تقلل السرعة وتزيد الانتباه.",r:"ليل = سرعة أقل."},
+{c:"driver",q:"قبل ما تاخد دواء وتسيق:",o:["تقرا النشرة وتسول الطبيب","ما كاينش مشكل","تاخدو مع قهوة","تاخدو غير فالليل"],a:0,e:"بعض الأدوية كتسبب النعاس وتباطؤ رد الفعل، والنشرة كتوضح ذلك.",r:""},
+{c:"driver",q:"فالحرارة المرتفعة، السياقة كتطلب:",o:["ترطيب وتوقف منتظم","إغلاق النوافذ","زيادة السرعة","تخفيف الماء"],a:0,e:"الحرارة كتزيد التعب والجفاف، والترطيب والتوقف كيحميو التركيز.",r:"سخانة = ماء + توقف."},
+{c:"driver",q:"فالطريق الطويلة، التوقف كل شحال مستحسن؟",o:["كل ساعتين تقريبًا","كل 6 ساعات","غير ملي تحس بالتعب","ما كاينش حاجة لهادشي"],a:0,e:"التوقف كل ساعتين كيرجع الانتباه ويقلل خطر النعاس.",r:"كل ساعتين، توقف قصير."},
+/* ---- القانون ---- */
+{c:"law",q:"التأمين على المركبة:",o:["إلزامي","اختياري","غير للمركبات الجديدة","غير فالطريق السيار"],a:0,e:"التأمين إلزامي على كل مركبة، وعدم حمله مخالفة.",r:"بلا تأمين ما كاينش سياقة."},
+{c:"law",q:"فالحادثة اللي فيها أضرار بشرية:",o:["توقف وتتصل بالسلطات والإسعاف","تعمر بيان ودي وتمشي","تمشي وتتصل من بعد","تخلي السيارة وتمشي"],a:0,e:"الأضرار البشرية كتطلب التوقف الفوري، الإسعاف، والسلطات.",r:"أضرار بشرية = توقف + إسعاف + سلطات."},
+{c:"law",q:"فالحادثة المادية البسيطة:",o:["تعمر بيان ودي مع الطرف الآخر","كتخليها وتمشي","كتعيّط للسلطات دايما","كتخلص فالبلاصة بلا وثائق"],a:0,e:"البيان الودي كيجمع المعلومات ويقدمها للتأمين.",r:"مادية = بيان ودي."},
+{c:"law",q:"ملي ينفد رصيد النقط ديال الرخصة:",o:["كتسحب الرخصة","كتزيد النقط بوحدها","كتبقى الرخصة بلا تغيير","كتخلص غرامة فقط"],a:0,e:"نفاد رصيد النقط كيؤدي لسحب الرخصة وفق القانون.",r:"نفاد النقط = سحب الرخصة."},
+{c:"law",q:"السياقة بلا رخصة صالحة:",o:["مخالفة خطيرة كتعرض لعقوبة","حاجة عادية إلا كنت محترف","مسموحة إلا كانت الرخصة منتهية بضعة أيام","مسموحة إلا كنت مع شي واحد عندو رخصة"],a:0,e:"السياقة بلا رخصة صالحة مخالفة خطيرة كتعرض لعقوبة.",r:"رخصة صالحة شرط أساسي."},
+{c:"law",q:"رفض الخضوع للتحليل بعد شك فالكحول:",o:["كيعرض لعقوبة بحال السياقة تحت تأثيره","ما عندو حتى عقوبة","مسموح بالقانون","كيتعوض بغرامة صغيرة"],a:0,e:"الرفض كيتعامل معاه القانون بحزم، بحال السياقة تحت تأثير الكحول.",r:"الرفض عقوبة، ماشي مخرج."},
+{c:"law",q:"لوحة الترقيم غير المطابقة أو غير المقروءة:",o:["مخالفة قانونية","حاجة بلا أهمية","مسموحة إلا كانت السيارة قديمة","مسموحة فالنهار"],a:0,e:"لوحة الترقيم خاصها تكون مطابقة ومقروءة، وخلاف ذلك مخالفة.",r:"لوحة واضحة ومطابقة."},
+{c:"law",q:"وثيقة التأمين خاصها تكون:",o:["داخل المركبة مع الرخصة والبطاقة الرمادية","فالدار","عند الوكيل","فالتلفون فقط"],a:0,e:"الوثائق الثلاث خاصهم يكونو معاك فالمركبة.",r:"الثلاثة دايما معاك."}
+);
+
+Q.push(
+/* ---- المركبة: تكملة حتى 30 ---- */
+{c:"vehicle",q:"أضواء الضباب الخلفية كتُستعمل:",o:["غير فالضباب الكثيف","دايما فالليل","فالمطر الخفيف","باش تنذر اللي موراك بالتجاوز"],a:0,e:"ضوء الضباب الخلفي قوي بزاف وكيبهّر اللي موراك، فكيستعمل غير فالضباب الكثيف.",r:"ضباب خلفي = غير فالضباب الكثيف."},
+{c:"vehicle",q:"نقصان سائل الفرامل:",o:["علامة على تسرب أو اهتراء خاصها فحص فوري","حاجة عادية","كيتعوض غير كل 5 سنين","ما عندو حتى تأثير"],a:0,e:"نظام الفرامل مغلق، والنقصان كيدل على تسرب ولا اهتراء. ما تتسوّقش حتى يتفحص.",r:"نقص سائل الفرامل = فحص فوري."},
+{c:"vehicle",q:"مساحات الزجاج (essuie-glaces) خاصها تبديل:",o:["ملي كتخلي خطوط وماء ما كيتحيدش","غير ملي كتقطع","كل 10 سنين","ملي يبدل لونها"],a:0,e:"المطاط اللي كيقدم كيخلي خطوط فالزجاج وكتقل الرؤية فالليل والمطر.",r:"مساحات ضعيفة = رؤية ضعيفة."},
+{c:"vehicle",q:"ضغط الإطارات المنخفض كيؤدي إلى:",o:["زيادة الاستهلاك وسخونة الإطار","تحسين التماسك دايما","تقليل استهلاك الوقود","ما عندو تأثير"],a:0,e:"الضغط المنخفض كيزيد الاحتكاك وسخونة الإطار، وكيرفع الاستهلاك وخطر الانفجار.",r:"ضغط منخفض = استهلاك وسخونة."},
+{c:"vehicle",q:"الحد الأدنى لعمق نقشة الإطار (dessin) هو:",o:["1.6 مم","0.5 مم","5 مم","ما كاينش حد"],a:0,e:"تحت 1.6 مم الإطار كيفقد القدرة على تصريف الماء ويزيد خطر الانزلاق.",r:"أقل من 1.6 مم = بدّل الإطار."},
+{c:"vehicle",q:"مستوى سائل التبريد خاصو يكون:",o:["بين الحدين ومع المحرك بارد","فوق الحد الأقصى دايما","فارغ إلا فالشتاء","ما كيتفحصش"],a:0,e:"الفحص كيتم والمحرك بارد، والمستوى خاصو يكون بين العلامتين.",r:"تبريد: بين MIN و MAX على البارد."},
+{c:"vehicle",q:"توجيه الأضواء الأمامية (réglage) مهم حيت:",o:["كيمنع إبهار الآخرين ويحسن الرؤية","كيزيد فالسرعة","كيفحص البطارية","ما عندو علاقة بالسلامة"],a:0,e:"التوجيه الخاطئ كيبهّر اللي كيجي فالاتجاه المعاكس وكتقل بيه الرؤية.",r:"أضواء موجّهة = رؤية بلا إبهار."},
+{c:"vehicle",q:"أقطاب البطارية خاصهم يكونو:",o:["نظيفين ومشدودين","مرخيين باش تخرج بسرعة","مغطيين بالصدأ","ما كيتفحصوش"],a:0,e:"الصدأ والارتخاء كيقطعو الاتصال ويخليو الماكينة ما تشعلش.",r:"أقطاب نظيفة ومشدودة."},
+{c:"vehicle",q:"صوت غير عادي ملي تفرمل:",o:["خاصك توقف وتفحص الفرامل","تكمل عادي","تزيد فالسرعة","تشعل الموسيقى"],a:0,e:"الصفير ولا الحك كيدل على تآكل التيلات ولا مشكل فالأقراص.",r:"صوت فالفرملة = فحص فوري."},
+{c:"vehicle",q:"الحمل فوق سقف السيارة كيأثر على:",o:["ثبات السيارة واستهلاك الوقود","لون السيارة فقط","ما كيأثرش"],a:0,e:"الحمل العلوي كيرفع مركز الثقل وكيزيد مقاومة الهواء، فالثبات كينقص والاستهلاك كيزيد.",r:"حمل فوق السقف = ثبات أقل."},
+/* ---- السائق: تكملة حتى 30 ---- */
+{c:"driver",q:"ملي توصل لحادثة قبل السلطات، الترتيب الصحيح:",o:["تأمين المكان، ثم إسعاف المصابين، ثم الاتصال بالسلطات","الاتصال بالسلطات أولا","تصوير الحادثة أولا","تمشي وتخبر من بعد"],a:0,e:"تأمين المكان كيمنع حادثة ثانية، والإسعاف كينقذ الأرواح، ومن بعد السلطات.",r:"أمّن، ساعد، اتصل."},
+{c:"driver",q:"ملي تكون غضبان ولا متوتر:",o:["تأجل الرحلة إلا ممكن","تزيد فالسرعة باش تفرغ","تسيق عادي بلا مشكل","تشعل المنبه دايما"],a:0,e:"الغضب كيقلل التركيز وكيزيد ردود الفعل العنيفة. تأجيل الرحلة هو الحل الآمن.",r:"انفعال = ما تسيقش."},
+{c:"driver",q:"ملي تجيك أضواء سيارة معاكسة فالليل:",o:["تشوف يمين الطريق وما تحدّقش فالضوء","تشعل الأضواء البعيدة","تسد عينيك","تزيد فالسرعة"],a:0,e:"التحديق فالضوء كيعميك مؤقتًا؛ شوف لحافة اليمين ديال الطريق باش تحافظ على المسار.",r:"ليل: شوف يمينك، ماشي فالضوء."},
+{c:"driver",q:"الأطفال داخل السيارة:",o:["مقعد مناسب وحزام وقفل الأبواب من الداخل","فالبلاصة الأمامية دايما","بلا حزام إلا كانو صغار","فالشنطة إلا كانو بزاف"],a:0,e:"الأطفال كيحتاجو مقعد مناسب لعمرهم ووزنهم، وقفل الأبواب باش ما يحلوهش.",r:"طفل = مقعد مناسب + قفل الأبواب."}
+);
+(function(){var by={};SG.forEach(function(x){(by[x.c]=by[x.c]||[]).push(x)});SG.forEach(function(x){var pool=shuf(by[x.c].filter(function(y){return y!==x})).slice(0,2);if(!pool.length)return;var o=shuf([x].concat(pool));Q.push({c:"signs",h:x.h,q:"ماذا تعني هذه العلامة؟",o:o.map(function(y){return y.n}),a:o.indexOf(x),e:"هذه العلامة تعني: "+x.n+".",r:CD[x.c],sv:x.s})})})();
+var S={v:"home",stats:{},log:[],wrong:[],sel:null,sess:null,sign:null,cf:"all",chk:false};
+try{var sv=localStorage.getItem("rokhsa2");if(sv){var o=JSON.parse(sv);S.stats=o.stats||{};S.log=o.log||[];S.wrong=o.wrong||[]}}catch(e){}
+function save(){try{localStorage.setItem("rokhsa2",JSON.stringify({stats:S.stats,log:S.log,wrong:S.wrong}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function catPct(c){var all=Q.map(function(x,i){return[x,i]}).filter(function(p){return inCat(p[0],c)});if(!all.length)return 0;var ok=all.filter(function(p){return S.stats[p[1]]==1}).length;return Math.round(ok/all.length*100)}
+function total(){var ok=0;for(var k in S.stats)if(S.stats[k]==1)ok++;return Math.round(ok/Q.length*100)}
+function lbl(p,ans){return ans==0?'<span class="tag n">أجب عن المزيد لعرض التقييم</span>':p>=70?'<span class="tag s">نقطة قوة</span>':p>=50?'<span class="tag">متوسط</span>':'<span class="tag">نقطة ضعف</span>'}
+function answered(c){return Q.some(function(x,i){return inCat(x,c)&&S.stats[i]!=null})}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar";speechSynthesis.speak(u)}catch(e){}}
+function say(i){speak(window._t[i])}
+function aud(label,txt){window._t=window._t||[];window._t.push(txt);var i=window._t.length-1;return '<div class="audio"><button class="play" onclick="say('+i+')" aria-label="استمع">▶</button><button class="play st" onclick="stopSay()" aria-label="إيقاف القراءة">■</button><div class="ln"></div><span>'+label+'</span></div>'}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function go(v){S.v=v;S.sess=null;S.sel=null;S.chk=false;render();window.scrollTo(0,0)}
+function tabs(){var T=[["home","الرئيسية","🏠"],["train","التدريب","📖"],["exam","الامتحان","✅"],["signs","الإشارات","⚠️"],["review","المراجعة","🔁"]];
+$("tabs").innerHTML=T.map(function(t){var on=S.v==t[0]||(S.v=="quiz"&&t[0]=="train");return '<button class="tab'+(on?' on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[2]+'</span><i>'+t[1]+'</i></button>'}).join("")}
+function ANS(q){return Array.isArray(q.a)?q.a:[q.a]}
+function SAME(sel,q){var A=ANS(q);sel=sel||[];if(!sel.length||sel.length!==A.length)return false;for(var i=0;i<A.length;i++)if(sel.indexOf(A[i])<0)return false;return true}
+function render(){var _k=S.v+"|"+(S.sess?S.sess.i:"")+"|"+(S.sign==null?"":S.sign);if(_k!==window._pk){try{speechSynthesis.cancel()}catch(e){}window._pk=_k}window._t=[];tabs();var f=V[S.v];$("app").innerHTML=f()}
+var V={};
+V.home=function(){var p=total();return '<div class="brand"><b dir="ltr">Driving hallaoui</b></div><div class="hero"><div class="sun"></div><div class="tx"><small>— مرحبًا'+(NAME?'، '+esc(NAME):' بك')+' —</small><h2>الكود علينا، والسياقة عليك</h2><small>واصل رحلتك في التحضير لرخصة السياقة.</small></div></div>'+
+'<div class="dark"><div class="ring" style="--p:'+p+'"><div>'+p+'%</div></div><small>مؤشر تقدمك</small><h3>'+(p>0?'لقد أحرزت تقدمًا':'واصل التدريب')+'</h3><p>تعلّم قواعد السير وتدرّب على الأسئلة، واختبر جاهزيتك للامتحان الرسمي.</p><p>أتقن 35% من أسئلة التدريب لتفتح لك سلسلة الامتحان تلقائيًا.</p><button class="btn w" onclick="go(\'train\')">▶ متابعة التدريب</button></div>'+
+'<h1 class="t" style="margin-top:18px">من أول تدريب حتى للامتحان</h1><div class="card"><b>تعلّم وتدرّب</b><p class="sub">تصحيح فوري بعد كل إجابة، شرح مبسّط بالصوت والدارجة، القاعدة العامة والخطأ الشائع.</p></div><div class="card"><b>تابع تقدمك</b><p class="sub">شوف مستواك في كل فئة وعرف فين خاصك تركّز.</p></div>'};
+V.train=function(){var tot=S.log.length,best=0,last=0;S.log.forEach(function(l){best=Math.max(best,l.s)});if(tot)last=S.log[0].s;
+var h='<h1 class="t">تدرّب حسب الفئة</h1><p class="sub">اختر فئة وتدرب على أسئلتها مع تصحيح فوري وشرح لكل إجابة.</p><div class="card"><b>📊 تقدمك في كل فئة</b></div>';
+for(var c in CATS){var p=catPct(c),a=answered(c),st=catSets(c);h+='<div class="card" style="padding-bottom:10px"><div class="row" style="display:flex;align-items:center;gap:10px"><div class="ic">'+CATS[c][1]+'</div><b style="flex:1;font-size:16px">'+CATS[c][0]+'</b><span class="pct">'+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div>'+lbl(p,a?1:0)+'<div class="chips wrap" style="margin:8px 0 0;padding-bottom:0">';
+st.forEach(function(set,j){var last=(j==st.length-1);var nm=st.length>1?('مجموعة '+(j+1)):'ابدأ';if(st.length>1&&last&&set.length<30)nm='مراجعة مركزة';h+='<button class="chip go" onclick="startQ(\''+c+'\','+j+')">'+nm+' · '+set.length+'</button>'});
+h+='</div></div>'}
+h+='<div class="card"><b>📝 سجلك التدريبي</b><div class="stats" style="margin-top:10px"><div><b>'+tot+'</b>الجلسات المكتملة</div><div><b>'+(tot?last:'—')+'</b>آخر نتيجة</div><div><b>'+(tot?best:'—')+'</b>أفضل نتيجة</div></div>';
+S.log.slice(0,4).forEach(function(l){h+='<p class="sub" style="margin:8px 0 0">'+l.n+' — '+l.s+'/'+l.t+' · '+l.d+'</p>'});
+return h+'</div>'};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function catSets(c){var ids=[];Q.forEach(function(x,i){if(inCat(x,c))ids.push(i)});var sets=[];for(var i=0;i<ids.length;i+=30)sets.push(ids.slice(i,i+30));if(!sets.length)sets=[[]];return sets}
+window.startQ=function(c,j){var sets=catSets(c);var ids=(j==null||!sets[j])?sets[0]:sets[j];S.sess={mode:"train",c:c,ids:shuf(ids),i:0,s:0};S.v="quiz";S.sel=null;S.chk=false;render()};
+window.startE=function(){var hh=[],oo=[];Q.forEach(function(x,i){(x.h?hh:oo).push(i)});var ids=shuf(shuf(hh).slice(0,30).concat(shuf(oo).slice(0,10)));S.sess={mode:"exam",ids:ids,i:0,s:0,t:30};S.v="quiz";S.sel=null;S.chk=false;render();tick()};
+var TM=null;function tick(){clearInterval(TM);if(!S.sess||S.sess.mode!="exam")return;S.sess.t=30;TM=setInterval(function(){if(!S.sess||S.v!="quiz"){clearInterval(TM);return}S.sess.t--;var e=$("tm");if(e)e.textContent="00:"+(S.sess.t<10?"0":"")+S.sess.t;if(S.sess.t<=0){clearInterval(TM);confirmE(true)}},1000)}
+V.quiz=function(){var s=S.sess;if(!s)return"";if(s.i>=s.ids.length)return finish();var id=s.ids[s.i],q=Q[id],ex=s.mode=="exam",A=ANS(q),SEL=S.sel||[],h='';
+h+=(ex?'<h1 class="t" style="text-align:center">الامتحان الرسمي</h1>':'')+'<div class="top">'+(ex?'<span class="pill" id="tm" style="width:auto;border-radius:20px;padding:0 12px">00:30</span>':'<button class="chip" onclick="go(\'train\')">خروج</button>')+'<span>السؤال '+(s.i+1)+' من '+s.ids.length+'</span></div>';
+h+='<div class="card">'+(q.sv?'<div class="qimg" style="background:#fff;font-size:0">'+q.sv+'</div>':(function(){var k=sceneKey(q);return SCIMG[k]?'<div class="qimg sn ph"><img src="'+SCIMG[k]+'" alt="" loading="lazy" decoding="async">'+(SCCR[k]?'<span class="cr">'+SCCR[k]+'</span>':'')+'</div>':'<div class="qimg sn">'+SC[k]+'</div>'}))()+aud("استمع للسؤال",q.q)+'<div class="q">'+q.q+'</div>'+(A.length>1?'<span class="tag s">اختر كل الأجوبة الصحيحة ('+A.length+')</span>':'');
+q.o.forEach(function(o,k){var cl='opt';if(S.chk){if(A.indexOf(k)>=0)cl+=' ok';else if(SEL.indexOf(k)>=0)cl+=' bad'}else if(SEL.indexOf(k)>=0)cl+=' sel';h+='<button class="'+cl+'" '+(S.chk?'disabled':'')+' onclick="pick('+k+')"><span class="n">'+(k+1)+'</span>'+o+'</button>'});
+if(S.chk&&!ex){var okk=SAME(S.sel,q);h+='<span class="badge '+(okk?'ok':'bad')+'">'+(okk?'✔ إجابة صحيحة':'✖ إجابة غير صحيحة')+'</span>'+
+'<div class="card ex"><h4>📘 الشرح</h4><p>'+q.e+'</p></div><div class="card ex gold"><h4>📚 قاعدة مختصرة</h4><p>'+q.r+'</p></div>'+(okk||!q.m?'':'<div class="card ex red"><h4>⚠ خطأ شائع</h4><p>'+q.m+'</p></div>')+aud("الاستماع إلى الشرح",q.e)+'<button class="btn p" onclick="nextQ()">السؤال التالي ‹</button>'}
+else if(ex){h+='<div class="nav2"><button class="btn p" onclick="confirmE()" '+(!S.sel||!S.sel.length?'disabled':'')+'>تأكيد</button><button class="btn r" onclick="S.sel=null;render()">تصحيح</button></div>'}
+else h+='<button class="btn p" style="margin-top:6px" onclick="chkQ()" '+(!S.sel||!S.sel.length?'disabled':'')+'>تحقّق من الإجابة</button>';
+return h+'</div>'};
+window.pick=function(k){if(S.chk)return;var q=Q[S.sess.ids[S.sess.i]];if(ANS(q).length>1){var a=(S.sel||[]).slice();var ix=a.indexOf(k);if(ix>=0)a.splice(ix,1);else a.push(k);a.sort(function(x,y){return x-y});S.sel=a}else{S.sel=[k]}render()};
+window.chkQ=function(){var s=S.sess,id=s.ids[s.i];S.chk=true;var ok=SAME(S.sel,Q[id]);record(id,ok);if(ok)s.s++;render()};
+window.confirmE=function(timeout){var s=S.sess,id=s.ids[s.i];var ok=SAME(S.sel,Q[id])&&!timeout;record(id,ok);if(ok)s.s++;s.i++;S.sel=null;render();if(s.i<s.ids.length)tick();else clearInterval(TM)};
+window.nextQ=function(){S.sess.i++;S.sel=null;S.chk=false;render();window.scrollTo(0,0)};
+function record(id,ok){S.stats[id]=ok?1:0;var ix=S.wrong.indexOf(id);if(!ok&&ix<0)S.wrong.push(id);if(ok&&ix>=0&&S.sess.mode=="train")S.wrong.splice(ix,1);save()}
+function finish(){var s=S.sess,n=s.ids.length,pass=s.mode=="exam"?s.s>=Math.ceil(n*0.8):s.s>=Math.ceil(n*0.7);
+if(!S.sess.done){S.sess.done=1;S.log.unshift({n:s.mode=="exam"?"الامتحان الرسمي":CATS[s.c][0],s:s.s,t:n,d:new Date().toLocaleDateString("ar-MA")});S.log=S.log.slice(0,20);save()}
+return '<div class="card res"><div class="big">'+s.s+'/'+n+'</div><h3 style="margin:8px 0">'+(pass?'🎉 نتيجة ممتازة':'💪 واصل التدرب')+'</h3><p class="sub">'+(s.mode=="exam"?(pass?'أنت جاهز للاجتياز.':'عتبة النجاح '+Math.ceil(n*0.8)+'/'+n+'. راجع أخطاءك وأعد المحاولة.'):'راجع أخطاءك في تبويب المراجعة.')+'</p><button class="btn p" onclick="go(\'review\')">راجع أخطاءك</button><div style="height:8px"></div><button class="btn o" onclick="go(\''+(s.mode=="exam"?"exam":"train")+'\')">رجوع</button></div>'}
+V.exam=function(){return '<h1 class="t">جرّب أجواء الامتحان</h1><p class="sub">أسئلة مشابهة للامتحان الحقيقي بنفس طريقة العرض والتوقيت. مع نهاية كل محاولة شوف نتيجتك وراجع أخطاءك.</p><div class="stats"><div class="card"><b>40</b>سؤالًا في كل محاولة</div><div class="card"><b>30</b>ثانية بعد الاستماع</div><div class="card"><b>32/40</b>عتبة النجاح المستهدفة</div></div><button class="btn p" onclick="startE()">▶ ابدأ الامتحان</button><p class="sub" style="margin-top:12px">بنك الأسئلة: '+Q.length+' سؤالًا، والامتحان يعتمد أساسًا على الأسئلة الأكثر توقعًا (مواد مدونة السير: السرعة، الأسبقية، النقط، العقوبات، التشوير).</p>'};
+V.signs=function(){if(S.cf=="all")S.cf="danger";var h='<h1 class="t">علامات التشوير</h1><p class="sub">'+SG.length+' علامة مصنفة حسب الفئة. اضغط على علامة لعرض معناها.</p><div class="chips">';
+for(var k in CN)h+='<button class="chip'+(S.cf==k?' on':'')+'" onclick="S.cf=\''+k+'\';S.sign=null;render()">'+CN[k]+'</button>';
+h+='</div><div class="grid">';SG.forEach(function(x,i){if(x.c==S.cf)h+='<button class="sg'+(S.sign==i?' on':'')+'" onclick="S.sign='+i+';render()">'+x.s+'<div>'+x.n+'</div></button>'});h+='</div>';
+if(S.sign!=null&&SG[S.sign]){var x=SG[S.sign];h+='<div class="card" style="margin-top:14px"><div style="text-align:center">'+x.s+'</div><div class="q">'+x.n+'</div><div class="ex"><h4>المعنى</h4><p>'+CD[x.c]+'</p></div>'+aud("استمع للشرح",x.n+". "+CD[x.c])+'<button class="btn o" onclick="S.sign=null;render()">إغلاق ✕</button></div>'}
+return h};
+V.review=function(){var h='<h1 class="t">راجع الأخطاء اللي كتعاود</h1><p class="sub">رجع للأسئلة اللي غلطتي فيها. إلا تكرّر نفس الخطأ، رخصة كتقترح عليك شنو تراجع.</p>';
+if(!S.wrong.length)return h+'<div class="card res"><div class="big">✔</div><p class="sub">لا توجد أخطاء للمراجعة حاليًا. ابدأ تدريبًا جديدًا!</p><button class="btn p" onclick="go(\'train\')">ابدأ التدريب</button></div>';
+S.wrong.forEach(function(id){var q=Q[id];h+='<div class="card rv"><span class="tag">'+CATS[q.c][0]+'</span><div class="q" style="font-size:16px">'+q.q+'</div><p class="ok-t" style="color:var(--ok);font-weight:700">✔ '+ANS(q).map(function(i){return q.o[i]}).join(' · ')+'</p><div class="ex"><p>'+q.e+'</p></div><div class="ex gold"><h4>📚 قاعدة مختصرة</h4><p>'+q.r+'</p></div></div>'});
+return h};
+
+
+/* ---- رسوم توضيحية للأسئلة ---- */
+function S64(inner){return '<svg viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">'+inner+'</svg>'}
+function carA(x,y,col){col=col||'#c9d3cf';return '<g><rect x="'+x+'" y="'+y+'" width="24" height="8" rx="2" fill="'+col+'"/><rect x="'+(x+5)+'" y="'+(y-4)+'" width="12" height="5" rx="2" fill="'+col+'"/><circle cx="'+(x+6)+'" cy="'+(y+8.4)+'" r="2.4" fill="#1b1b1b"/><circle cx="'+(x+18)+'" cy="'+(y+8.4)+'" r="2.4" fill="#1b1b1b"/></g>'}
+function pedA(x,y){return '<g transform="translate('+x+' '+y+')" fill="#243832"><circle cx="0" cy="-7" r="2.6"/><rect x="-1.8" y="-4.2" width="3.6" height="8" rx="1.6"/><rect x="-1.6" y="3.4" width="1.3" height="5.4"/><rect x="0.3" y="3.4" width="1.3" height="5.4"/></g>'}
+var SKY='<rect width="100" height="64" fill="#d9eaf6"/>',GRS='<rect y="26" width="100" height="38" fill="#84b06a"/>',RD='<rect y="36" width="100" height="24" fill="#4b4b4b"/>',LN='<rect y="47.4" width="100" height="1.4" fill="#fff" opacity=".85"/>';
+var SC={};
+SC.road=S64(SKY+GRS+RD+'<rect x="6" y="47.4" width="16" height="1.4" fill="#fff" opacity=".85"/><rect x="30" y="47.4" width="16" height="1.4" fill="#fff" opacity=".85"/><rect x="54" y="47.4" width="16" height="1.4" fill="#fff" opacity=".85"/><rect x="78" y="47.4" width="16" height="1.4" fill="#fff" opacity=".85"/>'+carA(38,40,'#2c6fbb'));
+SC.inter=S64(SKY+'<rect y="26" width="100" height="38" fill="#84b06a"/><polygon points="41,64 59,64 54,22 46,22" fill="#4b4b4b"/><rect y="36" width="100" height="22" fill="#4b4b4b"/><rect x="0" y="47" width="41" height="1.4" fill="#fff" opacity=".85"/><rect x="59" y="47" width="41" height="1.4" fill="#fff" opacity=".85"/><polygon points="50,42.5 45,34 55,34" fill="#fff" stroke="#d62d20" stroke-width="1.6"/>'+carA(66,39,'#c0392b')+carA(10,45,'#2c6fbb'));
+SC.round=S64(SKY+GRS+'<rect y="30" width="100" height="34" fill="#4b4b4b"/><circle cx="50" cy="47" r="19" fill="none" stroke="#fff" stroke-width="1.4" opacity=".55"/><circle cx="50" cy="47" r="12" fill="#84b06a"/><circle cx="50" cy="47" r="12" fill="none" stroke="#fff" stroke-width="1.4"/><g transform="rotate(-40 50 47)"><rect x="46" y="24" width="16" height="7" rx="2" fill="#2c6fbb"/><circle cx="50" cy="27.5" r="2" fill="#1b1b1b"/><circle cx="59" cy="27.5" r="2" fill="#1b1b1b"/></g>'+carA(8,38,'#c0392b'));
+SC.cross=S64(SKY+GRS+RD+'<g fill="#fff"><rect x="30" y="36" width="3.4" height="24"/><rect x="37" y="36" width="3.4" height="24"/><rect x="44" y="36" width="3.4" height="24"/><rect x="51" y="36" width="3.4" height="24"/><rect x="58" y="36" width="3.4" height="24"/></g>'+pedA(46,44)+carA(72,40,'#2c6fbb'));
+SC.school=S64(SKY+'<rect y="30" width="100" height="34" fill="#84b06a"/><rect x="4" y="8" width="30" height="22" fill="#e8dcc0"/><rect x="8" y="13" width="6" height="6" fill="#7ea9c9"/><rect x="18" y="13" width="6" height="6" fill="#7ea9c9"/><rect x="24" y="22" width="7" height="8" fill="#8a6b4a"/><rect y="36" width="100" height="24" fill="#4b4b4b"/><g fill="#fff"><rect x="46" y="36" width="3.2" height="24"/><rect x="53" y="36" width="3.2" height="24"/><rect x="60" y="36" width="3.2" height="24"/><rect x="67" y="36" width="3.2" height="24"/></g>'+pedA(50,44)+pedA(57,45)+carA(80,40,'#2c6fbb'));
+SC.overtake=S64(SKY+GRS+RD+'<g fill="#fff" opacity=".9"><rect x="4" y="47.4" width="10" height="1.4"/><rect x="20" y="47.4" width="10" height="1.4"/><rect x="36" y="47.4" width="10" height="1.4"/><rect x="52" y="47.4" width="10" height="1.4"/><rect x="68" y="47.4" width="10" height="1.4"/><rect x="84" y="47.4" width="10" height="1.4"/></g>'+carA(34,38,'#2c6fbb')+carA(38,50,'#c0392b')+'<path d="M62 43 h12" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>');
+SC.night=S64('<rect width="100" height="64" fill="#101c26"/><rect y="34" width="100" height="30" fill="#1d2a33"/><rect y="46" width="100" height="1.4" fill="#e9eef0" opacity=".5"/><polygon points="64,40 100,28 100,52" fill="#f7e7a1" opacity=".45"/>'+carA(38,40,'#3c6b8f')+'<circle cx="86" cy="12" r="5" fill="#f2f0d8" opacity=".9"/>');
+SC.fog=S64('<rect width="100" height="64" fill="#b9c4c8"/><rect y="34" width="100" height="30" fill="#7d8b90"/><rect y="46" width="100" height="1.4" fill="#e9eef0" opacity=".6"/><g fill="#fff" opacity=".55"><rect x="0" y="12" width="100" height="6"/><rect x="0" y="24" width="100" height="5"/><rect x="0" y="56" width="100" height="5"/></g>'+carA(40,40,'#5a6b72'));
+SC.gap=S64(SKY+GRS+RD+LN+carA(14,40,'#2c6fbb')+carA(64,40,'#c0392b')+'<g stroke="#fff" stroke-width="1.4"><path d="M42 44 h14"/><path d="M42 44 l3 -2.5 M42 44 l3 2.5"/><path d="M56 44 l-3 -2.5 M56 44 l-3 2.5"/></g><text x="49" y="39" font-size="6" fill="#fff" text-anchor="middle">?</text>');
+SC.skid=S64(SKY+GRS+RD+LN+'<path d="M20 55 q10 -14 26 -6" stroke="#2a2a2a" stroke-width="2.2" fill="none" opacity=".8"/><path d="M22 58 q10 -14 26 -6" stroke="#2a2a2a" stroke-width="2.2" fill="none" opacity=".8"/>'+carA(58,40,'#c0392b'));
+SC.police=S64(SKY+GRS+RD+LN+'<g transform="translate(50 40)" fill="#22344a"><circle cx="0" cy="-8" r="3.4" fill="#e8c9a0"/><rect x="-3.6" y="-5" width="7.2" height="11" rx="2"/><rect x="-3.2" y="6" width="2.4" height="6"/><rect x="0.8" y="6" width="2.4" height="6"/><rect x="3" y="-5" width="2.2" height="9" rx="1" transform="rotate(30 3 -5)"/></g><circle cx="50" cy="26" r="3" fill="#d62d20"/>'+carA(12,44,'#2c6fbb'));
+SC.docs=S64('<rect width="100" height="64" fill="#eef3f0"/><g transform="translate(14 12)"><rect width="30" height="40" rx="2" fill="#fff" stroke="#c9d3cf"/><rect x="4" y="6" width="22" height="2.4" fill="#c9d3cf"/><rect x="4" y="12" width="22" height="2.4" fill="#c9d3cf"/><rect x="4" y="18" width="14" height="2.4" fill="#c9d3cf"/><circle cx="22" cy="30" r="6" fill="none" stroke="#c0392b" stroke-width="1.6"/></g><g transform="translate(54 16)"><rect width="30" height="40" rx="2" fill="#fff" stroke="#c9d3cf"/><rect x="4" y="6" width="22" height="2.4" fill="#c9d3cf"/><rect x="4" y="12" width="18" height="2.4" fill="#c9d3cf"/><rect x="4" y="22" width="22" height="10" rx="2" fill="#e7f0ea"/></g>');
+SC.speed=S64('<rect width="100" height="64" fill="#eef3f0"/><path d="M22 50 A28 28 0 0 1 78 50" fill="none" stroke="#c9d3cf" stroke-width="6"/><path d="M22 50 A28 28 0 0 1 50 22" fill="none" stroke="#1f8a54" stroke-width="6"/><path d="M50 50 L68 30" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#243832"/>');
+SC.acc=S64(SKY+GRS+RD+'<g transform="rotate(-18 40 44)">'+carA(28,40,'#2c6fbb')+'</g>'+carA(60,44,'#c0392b')+'<g transform="translate(48 26)"><polygon points="0,10 5,0 10,10" fill="#fff" stroke="#d62d20" stroke-width="1.6"/></g>');
+SC.driver=S64('<rect width="100" height="64" fill="#eef3f0"/><circle cx="42" cy="34" r="20" fill="none" stroke="#243832" stroke-width="5"/><circle cx="42" cy="34" r="5" fill="#243832"/><path d="M42 14 v10 M25 44 l8 -6 M59 44 l-8 -6" stroke="#243832" stroke-width="4"/><rect x="72" y="24" width="14" height="24" rx="3" fill="#243832"/><rect x="75" y="28" width="8" height="12" rx="1" fill="#9fb0a9"/>');
+SC.truck=S64(SKY+GRS+RD+'<rect y="47.4" width="100" height="1.4" fill="#fff" opacity=".85"/><g><rect x="46" y="34" width="34" height="20" rx="2" fill="#8a97a0"/><rect x="80" y="40" width="12" height="14" rx="2" fill="#5c6b73"/><rect x="84" y="43" width="6" height="5" fill="#d9eaf6"/><circle cx="54" cy="56" r="3" fill="#1b1b1b"/><circle cx="70" cy="56" r="3" fill="#1b1b1b"/><circle cx="86" cy="56" r="3" fill="#1b1b1b"/></g>'+carA(12,40,'#2c6fbb'));
+SC.highway=S64(SKY+GRS+'<rect y="34" width="100" height="30" fill="#4b4b4b"/><rect y="48" width="100" height="1.6" fill="#fff" opacity=".9"/><g fill="#fff" opacity=".55"><rect x="6" y="34" width="100" height="1.2"/><rect x="6" y="62" width="100" height="1.2"/></g><g fill="#fff" opacity=".8"><rect x="8" y="43" width="8" height="1.2"/><rect x="24" y="43" width="8" height="1.2"/><rect x="40" y="43" width="8" height="1.2"/><rect x="56" y="43" width="8" height="1.2"/><rect x="72" y="43" width="8" height="1.2"/><rect x="88" y="43" width="8" height="1.2"/></g>'+carA(30,52,'#c0392b')+carA(62,36,'#2c6fbb'));
+SC.sign=S64(SKY+'<rect y="30" width="100" height="34" fill="#84b06a"/><rect x="48" y="34" width="4" height="30" fill="#8a97a0"/><polygon points="50,6 70,30 30,30" fill="#fff" stroke="#d62d20" stroke-width="3"/><circle cx="50" cy="21" r="3" fill="#d62d20"/><circle cx="50" cy="14" r="1.6" fill="#d62d20"/>');
+function sceneKey(q){var t=(q&&q.q)||'';
+ if(/دوران|رونْد|روند/.test(t))return "round";
+ if(/تجاوز/.test(t))return "overtake";
+ if(/مدرسة|أطفال|تلاميذ/.test(t))return "school";
+ if(/الراجلين|ممر/.test(t))return "cross";
+ if(/ضباب/.test(t))return "fog";
+ if(/الليل|أضواء|ضوء/.test(t))return "night";
+ if(/تقاطع|أسبقية|طريق فرعي|قف|أولوية|رئيسي/.test(t))return "inter";
+ if(/انزلاق|فرامل|إطار|الإطارات/.test(t))return "skid";
+ if(/مسافة/.test(t))return "gap";
+ if(/شرطي/.test(t))return "police";
+ if(/رخصة|وثائق|مخالفة|عقوبة|قانون|كحول|نقط|تأمين/.test(t))return "docs";
+ if(/حادثة|إسعاف|مصاب/.test(t))return "acc";
+ if(/سرعة/.test(t))return "speed";
+ if(/هاتف|دواء|تعب|حزام|سياقة|السائق/.test(t))return "driver";
+ if(/الوزن|الحمولة|تحميل|شاحنة/.test(t))return "truck";
+ if(/الطريق السيار|الأوتوروت|أوتوروت|طريق سيارة/.test(t))return "highway";
+ if(/المطر|الثلج|الريح|الجليد/.test(t))return "fog";
+ if(/وقوف|الوقوف|التوقف|ركن/.test(t))return SC.road;
+ var byC={signs:"sign",driver:"driver",law:"docs",vehicle:"road",rules:"road"};
+ return byC[q&&q.c]||"road"}
+function sceneFor(q){return SC[sceneKey(q)]}
+var SCCR={round:"صورة: Etotheraf · CC BY-SA 4.0 · Wikimedia Commons"};
+var SCIMG={inter:"inter.jpg",round:"round.jpg",cross:"cross.jpg",school:"school.jpg",overtake:"overtake.jpg",gap:"gap.jpg",night:"night.jpg",fog:"fog.jpg",police:"police.jpg",acc:"acc.jpg",speed:"speed.jpg",road:"road.jpg",sign:"sign.jpg",highway:"highway.jpg",driver:"driver.jpg",truck:"truck.jpg",skid:"skid.jpg",docs:"docs.jpg"};
+
+
+var NAME='',SEEN='';
+try{NAME=localStorage.getItem('dh_name')||'';SEEN=localStorage.getItem('dh_seen')||''}catch(e){}
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+window.setName=function(){var el=$("nm");var v=el?(el.value||'').trim().slice(0,24):'';if(!v){if(el)el.focus();return}NAME=v;try{localStorage.setItem('dh_name',v);localStorage.setItem('dh_seen','1')}catch(e){}closeName()};
+window.skipName=function(){NAME='';try{localStorage.setItem('dh_name','');localStorage.setItem('dh_seen','1')}catch(e){}closeName()};
+function closeName(){var o=$("nameoverlay");if(o&&o.parentNode)o.parentNode.removeChild(o);render()}
+function askName(){var o=document.createElement('div');o.id='nameoverlay';o.className='nmo';
+o.innerHTML='<div class="nmc"><div class="nmi">&#128663;</div><h3>أهلاً بك</h3><p>شنو نسميوك؟ الاسم غادي يتحفظ فهاد الجهاز ونستعملوه معاك فكل مرة.</p><input id="nm" type="text" maxlength="24" placeholder="سميتك" autocomplete="name" dir="auto"><button class="btn p" onclick="setName()">يلا نبداو</button><button class="btn o" onclick="skipName()">متابعة بلا اسم</button></div>';
+document.body.appendChild(o);
+var i=$("nm");if(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();setName()}});setTimeout(function(){i.focus()},80)}}
+if(!SEEN)askName();
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body>
+</html>
