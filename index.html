@@ -58,6 +58,19 @@ h1.t{font-size:22px;color:var(--g);margin:6px 2px 4px}
 .sg{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
 .sg svg{width:80px;height:80px;margin-bottom:6px}
 .qimg svg{width:170px;height:170px}.sg.on{outline:2px solid var(--g)}
+/* --- sign detail modal --- */
+.ov{position:fixed;inset:0;z-index:10050;background:rgba(8,18,15,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;overscroll-behavior:contain}
+.md{position:relative;background:var(--card);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:100%;max-width:420px;max-height:100%;overflow:hidden;display:flex;flex-direction:column;animation:mdIn .18s ease-out}
+.mb{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0;padding:16px 16px 18px;text-align:center}
+.md .mx{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--tx);font-size:15px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.md .msign{display:grid;place-items:center;margin:2px 0 4px}
+.md .msign svg{width:172px;height:172px}
+.md .q{margin:6px 0 10px}
+.md .ex{text-align:right;margin-bottom:12px}
+.md .audio{margin-bottom:0}
+@keyframes mdIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.md{animation:none}}
+@media (max-width:370px){.mb{padding:14px 12px 16px}.md .msign svg{width:146px;height:146px}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
 .chip{flex:none;padding:7px 14px;border-radius:16px;background:var(--card);border:1px solid var(--ln);font-size:14px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
 .tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -441,10 +454,12 @@ function finish(){var s=S.sess,n=s.ids.length,pass=s.mode=="exam"?s.s>=Math.ceil
 if(!S.sess.done){S.sess.done=1;S.log.unshift({n:s.mode=="exam"?"الامتحان الرسمي":CATS[s.c][0],s:s.s,t:n,d:new Date().toLocaleDateString("ar-MA")});S.log=S.log.slice(0,20);save()}
 return '<div class="card res"><div class="big">'+s.s+'/'+n+'</div><h3 style="margin:8px 0">'+(pass?'🎉 نتيجة ممتازة':'💪 واصل التدرب')+'</h3><p class="sub">'+(s.mode=="exam"?(pass?'أنت جاهز للاجتياز.':'عتبة النجاح '+Math.ceil(n*0.8)+'/'+n+'. راجع أخطاءك وأعد المحاولة.'):'راجع أخطاءك في تبويب المراجعة.')+'</p><button class="btn p" onclick="go(\'review\')">راجع أخطاءك</button><div style="height:8px"></div><button class="btn o" onclick="go(\''+(s.mode=="exam"?"exam":"train")+'\')">رجوع</button></div>'}
 V.exam=function(){return '<h1 class="t">جرّب أجواء الامتحان</h1><p class="sub">أسئلة مشابهة للامتحان الحقيقي بنفس طريقة العرض والتوقيت. مع نهاية كل محاولة شوف نتيجتك وراجع أخطاءك.</p><div class="stats"><div class="card"><b>40</b>سؤالًا في كل محاولة</div><div class="card"><b>30</b>ثانية بعد الاستماع</div><div class="card"><b>32/40</b>عتبة النجاح المستهدفة</div></div><button class="btn p" onclick="startE()">▶ ابدأ الامتحان</button><p class="sub" style="margin-top:12px">بنك الأسئلة: '+Q.length+' سؤالًا، والامتحان يعتمد أساسًا على الأسئلة الأكثر توقعًا (مواد مدونة السير: السرعة، الأسبقية، النقط، العقوبات، التشوير).</p>'};
+window.openSign=function(i,el){var x=SG[i];if(!x)return;if($("ov"))closeSign();S.sign=i;var d=document.createElement("div");d.className="ov";d.id="ov";d.innerHTML='<div class="md" role="dialog" aria-modal="true" aria-label="'+esc(x.n)+'"><button class="mx" onclick="closeSign()" aria-label="إغلاق">✕</button><div class="mb"><div class="msign">'+x.s+'</div><div class="q">'+x.n+'</div><div class="ex"><h4>المعنى</h4><p>'+CD[x.c]+'</p></div>'+aud("استمع للشرح",x.n+". "+CD[x.c])+'</div></div>';document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)closeSign()});d.addEventListener("wheel",function(e){var t=e.target;if(t&&t.closest&&t.closest(".md"))return;e.preventDefault()},{passive:false});if(el&&el.classList)el.classList.add("on")};
+window.closeSign=function(){var d=$("ov");if(d&&d.parentNode)d.parentNode.removeChild(d);var a=$("app");if(a)Array.prototype.forEach.call(a.querySelectorAll(".sg.on"),function(e){e.classList.remove("on")});S.sign=null};
+document.addEventListener("keydown",function(e){if((e.key==="Escape"||e.key==="Esc"||e.keyCode===27)&&$("ov")){e.preventDefault();closeSign()}});
 V.signs=function(){if(S.cf=="all")S.cf="danger";var h='<h1 class="t">علامات التشوير</h1><p class="sub">'+SG.length+' علامة مصنفة حسب الفئة. اضغط على علامة لعرض معناها.</p><div class="chips">';
 for(var k in CN)h+='<button class="chip'+(S.cf==k?' on':'')+'" onclick="S.cf=\''+k+'\';S.sign=null;render()">'+CN[k]+'</button>';
-h+='</div><div class="grid">';SG.forEach(function(x,i){if(x.c==S.cf)h+='<button class="sg'+(S.sign==i?' on':'')+'" onclick="S.sign='+i+';render()">'+x.s+'<div>'+x.n+'</div></button>'});h+='</div>';
-if(S.sign!=null&&SG[S.sign]){var x=SG[S.sign];h+='<div class="card" style="margin-top:14px"><div style="text-align:center">'+x.s+'</div><div class="q">'+x.n+'</div><div class="ex"><h4>المعنى</h4><p>'+CD[x.c]+'</p></div>'+aud("استمع للشرح",x.n+". "+CD[x.c])+'<button class="btn o" onclick="S.sign=null;render()">إغلاق ✕</button></div>'}
+h+='</div><div class="grid">';SG.forEach(function(x,i){if(x.c==S.cf)h+='<button class="sg'+(S.sign==i?' on':'')+'" onclick="openSign('+i+',this)">'+x.s+'<div>'+x.n+'</div></button>'});h+='</div>';
 return h};
 V.review=function(){var h='<h1 class="t">راجع الأخطاء اللي كتعاود</h1><p class="sub">رجع للأسئلة اللي غلطتي فيها. إلا تكرّر نفس الخطأ، رخصة كتقترح عليك شنو تراجع.</p>';
 if(!S.wrong.length)return h+'<div class="card res"><div class="big">✔</div><p class="sub">لا توجد أخطاء للمراجعة حاليًا. ابدأ تدريبًا جديدًا!</p><button class="btn p" onclick="go(\'train\')">ابدأ التدريب</button></div>';
